@@ -1,0 +1,111 @@
+{
+  "current_release": "dumanjug-pwd-membership-v7.zip",
+  "prior_releases": {
+    "dumanjug-codex-handoff.zip": {
+      "directory": "archive/releases/dumanjug-codex-handoff/",
+      "original_zip_sha256": "e90fccbcfbb82cd59ad72e31b56fcacfdc5ac6012ebdc2e258415886921cca0d",
+      "shared_files": [
+        {
+          "original_path": "handoff/skills.zip",
+          "shared_copy": "archive/original-inputs/skills-original.zip",
+          "sha256": "c427aa8352bd4921631ae25871a37e36feeef5475a0600a879b5bc1e30f3da46"
+        }
+      ]
+    },
+    "dumanjug-codex-handoff-updated.zip": {
+      "directory": "archive/releases/dumanjug-codex-handoff-updated/",
+      "original_zip_sha256": "0dcd0883e33c708604a8a8fa5cb36322fa5589fb244fc5ae1403616085240b73",
+      "shared_files": [
+        {
+          "original_path": "handoff/skills.zip",
+          "shared_copy": "handoff/skills.zip",
+          "sha256": "fcb6c75167619dced87d7dec8c89d1ec283d34f878af93787b4556924d2cd759"
+        }
+      ]
+    },
+    "dumanjug-membership-implementation.zip": {
+      "directory": "archive/releases/dumanjug-membership-implementation/",
+      "original_zip_sha256": "f02552ebc50e0d3f05232ccc5bbebe5e60d47df4983429393e56480e7627938c",
+      "shared_files": [
+        {
+          "original_path": "handoff/skills.zip",
+          "shared_copy": "handoff/skills.zip",
+          "sha256": "fcb6c75167619dced87d7dec8c89d1ec283d34f878af93787b4556924d2cd759"
+        }
+      ]
+    },
+    "dumanjug-v2-website.zip": {
+      "directory": "archive/releases/dumanjug-v2-website/",
+      "original_zip_sha256": "d2e192197ca1c677cc770a83b4bac1d4a97bb1bb5aacd9b5608705dc1dfc9180",
+      "shared_files": [
+        {
+          "original_path": "handoff/skills.zip",
+          "shared_copy": "handoff/skills.zip",
+          "sha256": "fcb6c75167619dced87d7dec8c89d1ec283d34f878af93787b4556924d2cd759"
+        }
+      ]
+    },
+    "dumanjug-v3-complete-website.zip": {
+      "directory": "archive/releases/dumanjug-v3-complete-website/",
+      "original_zip_sha256": "6932c5cc25d12518f28b54d6ef10038a2f3253c9719e868bdb67e3dd4dc47bb3",
+      "shared_files": [
+        {
+          "original_path": "handoff/skills.zip",
+          "shared_copy": "handoff/skills.zip",
+          "sha256": "fcb6c75167619dced87d7dec8c89d1ec283d34f878af93787b4556924d2cd759"
+        }
+      ]
+    },
+    "dumanjug-v4-website.zip": {
+      "directory": "archive/releases/dumanjug-v4-website/",
+      "original_zip_sha256": "acc66b813450f35acef8d30363b77170311168c083e2f61c21556f1c493d05c4",
+      "shared_files": [
+        {
+          "original_path": "handoff/skills.zip",
+          "shared_copy": "handoff/skills.zip",
+          "sha256": "fcb6c75167619dced87d7dec8c89d1ec283d34f878af93787b4556924d2cd759"
+        }
+      ]
+    },
+    "dumanjug-v5-website.zip": {
+      "directory": "archive/releases/dumanjug-v5-website/",
+      "shared_files": [
+        {
+          "original_path": "handoff/skills.zip",
+          "shared_copy": "handoff/skills.zip",
+          "sha256": "fcb6c75167619dced87d7dec8c89d1ec283d34f878af93787b4556924d2cd759"
+        }
+      ]
+    }
+  },
+  "shared_skills": {
+    "c427aa8352bd4921631ae25871a37e36feeef5475a0600a879b5bc1e30f3da46": "archive/original-inputs/skills-original.zip",
+    "fcb6c75167619dced87d7dec8c89d1ec283d34f878af93787b4556924d2cd759": "handoff/skills.zip"
+  },
+  "standalone_files": {
+    "dumanjug-contact-mobile.png": "archive/standalone-exports/dumanjug-contact-mobile.png",
+    "dumanjug-home-desktop.png": "archive/standalone-exports/dumanjug-home-desktop.png",
+    "dumanjug-interactive-demo.html": "archive/standalone-exports/dumanjug-interactive-demo.html",
+    "dumanjug-v2-home.png": "archive/standalone-exports/dumanjug-v2-home.png",
+    "dumanjug-v2-interactive.html": "archive/standalone-exports/dumanjug-v2-interactive.html",
+    "dumanjug-v2-mobile.png": "archive/standalone-exports/dumanjug-v2-mobile.png",
+    "dumanjug-v2-practice.png": "archive/standalone-exports/dumanjug-v2-practice.png",
+    "dumanjug-v2-registration.png": "archive/standalone-exports/dumanjug-v2-registration.png",
+    "dumanjug-v3-confirmation.png": "archive/standalone-exports/dumanjug-v3-confirmation.png",
+    "dumanjug-v3-desktop.png": "archive/standalone-exports/dumanjug-v3-desktop.png",
+    "dumanjug-v3-home.png": "archive/standalone-exports/dumanjug-v3-home.png",
+    "dumanjug-v3-interactive.html": "archive/standalone-exports/dumanjug-v3-interactive.html",
+    "dumanjug-v3-mobile.png": "archive/standalone-exports/dumanjug-v3-mobile.png",
+    "dumanjug-v4-interactive.html": "archive/standalone-exports/dumanjug-v4-interactive.html",
+    "dumanjug-v5-confirmation.png": "archive/standalone-exports/dumanjug-v5-confirmation.png",
+    "dumanjug-v5-interactive.html": "archive/standalone-exports/dumanjug-v5-interactive.html",
+    "dumanjug-v5-success.png": "archive/standalone-exports/dumanjug-v5-success.png",
+    "dumanjug-v6-interactive.html": "archive/standalone-exports/dumanjug-v6-interactive.html"
+  },
+  "notes": [
+    "Latest release is extracted at the project root. Its contents are preserved unchanged.",
+    "Historical releases are extracted under archive/releases, except identical full skill archives are stored once per version and mapped to their original paths.",
+    "Individual skill archives are original packaged files, not newly installed or validated.",
+    "Unrelated Oikos portal materials excluded."
+  ]
+}

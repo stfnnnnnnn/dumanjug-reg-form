@@ -1,0 +1,6 @@
+export const initial=()=>({role:'',first:'',middle:'',last:'',rep:'',owner:'',phone:'',permission:false,email:'',barangay:'',agree:false});
+export const stepsFor=role=>['role','member',...(role&&role!=='member'?['representative']:[]),'contact','location','review'];
+export const normalizePhone=value=>{let v=String(value).trim().replace(/[\s()-]/g,'');if(/^\+639\d{9}$/.test(v))v='0'+v.slice(3);return /^09\d{9}$/.test(v)?v:''};
+export const displayContact=d=>d.owner==='none'?'':normalizePhone(d.phone);
+export const escapeHTML=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export function validate(step,d){if(step==='role'&&!['member','caregiver','relative'].includes(d.role))return 'role';if(step==='member'){if(!d.first.trim())return 'first';if(!d.last.trim())return 'last';}if(step==='representative'&&!d.rep.trim())return 'rep';if(step==='contact'){if(!['own','shared','none'].includes(d.owner))return 'owner';if(d.owner!=='none'&&!normalizePhone(d.phone))return 'phone';if(d.owner==='shared'&&!d.permission)return 'permission';if(d.email.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim()))return 'email';}if(step==='location'&&!d.barangay.trim())return 'barangay';if(step==='review'&&!d.agree)return 'agree';return null;}

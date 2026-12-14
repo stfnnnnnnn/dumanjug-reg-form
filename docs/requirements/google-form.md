@@ -1,0 +1,2 @@
+# Registration source — V3
+The user supplied `source-form.pdf`, a 22-page print export containing 54 numbered questions. This replaces the earlier first-page-only assessment. Text extraction and rendered page inspection completed. No live submissions or access to applicant responses. See `field-matrix.md` and `../../lib/flow.mjs` for the complete mapping, options and intentional demo-only deviations. Unified PWD ID form, organizational approvals, and actual processing requirements remain pending.

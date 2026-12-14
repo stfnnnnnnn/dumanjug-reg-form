@@ -1,0 +1,38 @@
+[
+  {
+    "scenario": "member full manual journey",
+    "result": "pass",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "http_requests": 0
+  },
+  {
+    "scenario": "caregiver full manual journey",
+    "result": "pass",
+    "viewport": {
+      "width": 390,
+      "height": 900
+    },
+    "http_requests": 0
+  },
+  {
+    "scenario": "relative full manual journey",
+    "result": "pass",
+    "viewport": {
+      "width": 320,
+      "height": 900
+    },
+    "http_requests": 0
+  },
+  {
+    "scenario": "practice isolation, language, display, resume",
+    "result": "pass",
+    "viewport": {
+      "width": 320,
+      "height": 900
+    },
+    "http_requests": 0
+  }
+]

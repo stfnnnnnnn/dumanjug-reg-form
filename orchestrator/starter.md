@@ -1,0 +1,44 @@
+# Starter — Dumanjug PWD Membership (existing repository)
+
+**Purpose:** Start or resume work in this existing repository without losing project history or repeating initialization. This project-specific entry point is derived from the supplied `starter-existing.md` preservation-first variant and the universal master prompt. It is not an application command or a native agent configuration. Current baseline is V8 (V7 UX/backend scaffolding plus V8 startup fixes), not V5 or a blank project.
+
+## 1. Start here
+
+**Repository layout:** This file and the thirteen living owners reside in `orchestrator/`. Run commands and open agent workspaces from the repository root (containing `package.json`), not this folder. Markdown links are relative to the file containing them; code/path references in prose are repository-root-relative unless stated otherwise. In both preserved master prompts, references to the thirteen generic root owner filenames mean their canonical `orchestrator/` counterparts in this project. Do not create duplicate root documents. `AGENTS.md`, `CLAUDE.md`, `CODEX-START.md`, `README.md`, `docs/` and `handoff/` retain their existing locations.
+
+- To run the website, follow [README.md](../README.md). For project status read [present.md](present.md). For a new agent/session use the prompt below.
+- Read [AGENTS.md](../AGENTS.md) (and [CLAUDE.md](../CLAUDE.md) for Claude Code), [general.md](general.md), [context.md](context.md), and [present.md](present.md). Use [docs/README.md](../docs/README.md) to route other reads. Inspect actual source and relevant tests before accepting status claims.
+- For substantial existing-repository reconciliation, use both [handoff/starter-new.md](../handoff/starter-new.md) (universal master procedure) and [handoff/starter-existing.md](../handoff/starter-existing.md) (preservation-first override). The latter governs sequencing and preservation when they conflict; direct user instructions, security/permission boundaries, and approved project decisions remain authoritative. For routine tasks, apply the relevant procedures without reloading both lengthy prompts.
+
+## 2. Copy-ready continuation prompt
+
+> Work on this existing Dumanjug PWD membership repository. Read `orchestrator/starter.md`, `AGENTS.md`, `orchestrator/general.md`, `orchestrator/context.md`, `orchestrator/present.md`, and the relevant owner documents. If this is a major reconciliation, also apply `handoff/starter-new.md` and `handoff/starter-existing.md` together. Establish the actual baseline from source, lockfile, Git/worktree state and evidence before edits. Perform skills-first discovery and task-specific selection; use supported native subagents for independent tasks where appropriate, otherwise disclose sequential execution. Preserve existing work, approved decisions, source requirements and privacy boundaries. Implement the task I specify, verify actual behavior, and update the applicable living documentation, change log and current-state checkpoint. Do not restart the project or claim tests, skills, agents or approvals that did not occur. Start with a brief evidence-based assessment, then execute the authorized work.
+
+Add a concrete task, for example: `Verify V8 on localhost and fix any reproducible first-interaction regressions. Preserve standalone behavior; report results and update logs.`
+
+## 3. Read-only preflight and evidence
+
+- Inventory actual root, branch/HEAD/worktree (or file fingerprints), dirty/untracked changes, existing instructions, documentation, source, manifest/lockfile, generated assets, and relevant evidence. Do not reset, clean or rewrite Git history. Do not assume a commit exists.
+- Classify important claims as verified current, approved intent, unverified, historical, superseded, conflicting, proposed or unknown. Compare code/config/tests with approved requirements; do not silently choose the newest file. Note unresolved conflicts and obtain approval for consequential changes.
+- Discover accessible skills before planning. Use current inventory for incremental checks; full inventory at major reconciliation/environment changes. Check entrypoints, prerequisites, overlapping instructions, supporting references, compatibility, permissions and provenance. See [skillchecker.md](skillchecker.md) and [docs/skill-inventory.tsv](../docs/skill-inventory.tsv). The archive is a candidate library, not installed software. Select the most specific compatible skills for the task, including Superpowers, design/accessibility, research, security and engineering when relevant. Record discovery, invocation/manual use, execution and verification separately. Never execute unreviewed archive scripts.
+- Verify actual native delegation and skill discovery in the chosen environment; see [docs/agent-workflow.md](../docs/agent-workflow.md). Assign independent work with scope, ownership, acceptance criteria, dependencies, selected skills and evidence. Lead owns shared changes and integration. No invented agents or parallelism; no concurrent shared graph/doc writes.
+- Graphify is optional. Inspect actual CLI/configuration/index provenance, scope, exclusions and freshness before use. Verify graph-derived findings against source; exclude secrets and applicant records. Do not create hooks, install globally or refresh before authorization. Fall back to source inspection if unavailable; record stale/unverified status. Recheck on worktree/branch, inputs, dependency or context changes and after handoff.
+
+## 4. Development direction and boundaries
+
+The original 22-page PDF in `docs/requirements/source-form.pdf` provides 54 questions. Use the [field matrix](../docs/requirements/field-matrix.md), not the historical first-page-only assessment. Distinguish member/representative and source requirements from proposed optionality/no-phone adaptations. Do not add invented fields or merge Q39/Q52 without approval.
+
+Design B + C then A: modern public service, guided digital companion, community-centered artistry. Prioritize actual mobile usability, full usable width, low cognitive load, natural conversational Bisaya/English, meaningful motion, clear confirmation, accessible recovery and reduced motion. Preserve guidance, review, conditional pruning and explicit reuse shortcuts. The guided/whole-section toggle is intentional; do not force extra steps. Check rendered interactions rather than relying on code alone.
+
+Next.js is the chosen framework. V8 server-renders the landing and lazy-loads registration, with nonce-based CSP; V7 contains dry-run API and SQL/notification scaffolding. No live processing, provider integration, persistent draft, authentication, database execution, real data, external transfers, paid services, deployment or destructive migration without appropriate approval. Use fictional data only; no real Google Form submissions. Do not weaken CSP or privacy safeguards to fix UI issues. Follow employer/repository disclosure rules and preserve Git attribution/history; avoid automatic Claude co-author/AI footers unless required or requested, without concealing required disclosure.
+
+## 5. Execution and handoff
+
+1. Read-only assessment and task-specific skill selection; for major work prepare a preservation-first reconciliation map (keep/link/merge/archive/defer, evidence and approval risk).
+2. Plan proportionately. Proceed with ordinary authorized reversible work; ask before consequential decisions, deletion, migrations, external services or data processing. No unrelated scope expansion.
+3. Implement with bounded ownership and actual relevant skills. Verify dependencies and applicable local Next documentation before framework edits; preserve generated agent-rule blocks.
+4. Run task-relevant unit/build/browser/security checks, actual visual review and regression tests. Record failures, skips and blockers. Do not equate offline test success with Next.js integration or accessibility compliance.
+5. Update relevant owners in the thirteen-document framework, `orchestrator/present.md`, `docs/CHANGELOG.md`, and `docs/WORKLOG.md`; add verification evidence for meaningful runtime changes. Preserve prior rationale and logs; no secret values. Compare current files before writing to avoid overwriting concurrent work. Recheck indexed input/graph freshness and skill inventory as needed.
+6. At milestones, compaction and handoff record exact scope, changed files, decisions, test results, unresolved risks, active skill steps, graph status and first next action. On recovery reload current instructions and compare with the actual repository. Report what was done, evidence, limitations, approvals, and next steps.
+
+**Do not run this as a mandate to redesign, install every skill, or initialize from scratch.** The next concrete task and current evidence determine the appropriate workflow.

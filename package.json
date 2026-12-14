@@ -1,0 +1,16 @@
+{
+  "name": "dumanjug-pwd-membership-demo",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test tests/flow.test.mjs tests/security-backend.test.mjs",
+    "demo": "node scripts/build-demo.mjs"
+  },
+  "dependencies": {
+    "next": "^16.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

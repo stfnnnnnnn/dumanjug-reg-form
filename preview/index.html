@@ -1,0 +1,2344 @@
+<!doctype html><html lang="ceb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#12372d"><meta name="color-scheme" content="light"><title>Dumanjug PWD | Membership demo</title><style>/* Dumanjug PWD Registration — V7 Design System
+   Direction: B (Modern Public Service) + C (Guided Step-by-Step Companion) + A (Coastal-Civic Editorial)
+   Zero remote assets. System typography. Compositor-only choreographed motion. WCAG 2.2 AA target. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 100%; scroll-behavior: auto; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #f5f1e7;
+  color: #1c332b;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+button, input, select, textarea { font: inherit; }
+button {
+  cursor: pointer;
+  color: inherit;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button:disabled { cursor: not-allowed; opacity: 0.6; }
+h1, h2, h3, p { margin: 0; }
+p { line-height: 1.65; }
+h1, h2, h3 {
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+svg { flex-shrink: 0; vertical-align: middle; }
+
+/* Keyboard-first visible focus */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+h1:focus, main:focus, #dialog-title:focus { outline: none; }
+.v3 .sheet-heading h1:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; border-radius: 4px; }
+
+/* === 3-Layer Semantic Tokens === */
+.site {
+  /* Coastal-Civic Editorial Palette (WCAG 2.2 AA/AAA calibrated) */
+  --ink: #12372d;
+  --ink-hover: #1b4f41;
+  --ink-soft: #245b4b;
+  --text: #1c332b;
+  --muted: #3f584e;
+  --paper: #f5f1e7;
+  --paper-warm: #ede6d6;
+  --surface: #fffefb;
+  --surface-elevated: #ffffff;
+  --sage: #e2eee4;
+  --sage-strong: #cfe2d3;
+  --sand: #ece4d3;
+  --accent: #9b3d1e;
+  --accent-soft: #faeae2;
+  --focus: #a3431e;
+  --line: #cfd7ca;
+  --line-strong: #9ab0a2;
+  --field: #587266;
+  --error: #932418;
+  --error-bg: #fdf0ec;
+  --soft: #eeebe0;
+  --warm-banner: #f6e9d1;
+  --warm-ink: #573617;
+
+  /* Serif display font stack */
+  --font-display: "Iowan Old Style", "Palatino Linotype", Georgia, Cambria, "Times New Roman", serif;
+
+  /* Tactile warm elevation */
+  --shadow-xs: 0 1px 2px rgba(18, 55, 45, 0.05);
+  --shadow-sm: 0 2px 6px rgba(18, 55, 45, 0.06), 0 1px 2px rgba(18, 55, 45, 0.04);
+  --shadow-md: 0 8px 26px rgba(18, 55, 45, 0.075), 0 2px 6px rgba(18, 55, 45, 0.045);
+  --shadow-lg: 0 22px 54px rgba(14, 40, 32, 0.2), 0 4px 12px rgba(14, 40, 32, 0.08);
+
+  /* Geometry */
+  --r-sm: 9px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-pill: 999px;
+
+  /* Choreographed Motion Curves */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.35, 0.64, 1);
+
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  color: var(--text);
+  background:
+    radial-gradient(1100px 420px at 85% -40px, rgba(226, 238, 228, 0.65), transparent 65%),
+    radial-gradient(900px 360px at 8% 0%, rgba(236, 228, 211, 0.6), transparent 60%),
+    var(--paper);
+  font-size: 1.0625rem;
+  line-height: 1.56;
+}
+
+.site.large { font-size: 1.28rem; }
+
+.site.contrast {
+  --ink: #002416;
+  --ink-hover: #003c26;
+  --text: #0a130f;
+  --muted: #1b3227;
+  --paper: #ffffff;
+  --paper-warm: #f2f5ee;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --sage: #e1f2e0;
+  --sage-strong: #c4e2c3;
+  --sand: #edf2e7;
+  --accent: #7a2200;
+  --accent-soft: #ffece4;
+  --focus: #7a2200;
+  --line: #546d5f;
+  --line-strong: #234332;
+  --field: #234332;
+  --error: #7d1500;
+  --error-bg: #ffede8;
+  --soft: #eff3eb;
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  background: #ffffff;
+}
+
+.skip {
+  position: absolute; left: 1rem; top: -10rem; z-index: 40;
+  padding: 0.9rem 1.2rem; background: var(--ink); color: #ffffff;
+  border-radius: var(--r-sm); font-weight: 700; text-decoration: none;
+}
+.skip:focus { top: 0.75rem; }
+.sr {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* === Shared Interactive Controls === */
+.lang, .tool, .primary, .secondary, .text-button, .dot, .section-link, .mode-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; border: 1.5px solid transparent; background: transparent;
+  font-weight: 650; border-radius: var(--r-sm); padding: 10px 16px;
+  text-align: center; line-height: 1.3; color: var(--ink);
+  transition:
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    transform 130ms var(--ease-out);
+}
+button:active:not(:disabled) { transform: scale(0.975); }
+
+.primary {
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
+  min-height: 56px;
+  padding: 14px 24px;
+  box-shadow: 0 2px 0 rgba(8, 28, 22, 0.28), var(--shadow-sm);
+  font-size: 1em;
+}
+.secondary {
+  background: var(--surface-elevated);
+  border-color: var(--field);
+  min-height: 52px;
+  padding: 12px 18px;
+  box-shadow: var(--shadow-xs);
+}
+.secondary[aria-pressed="true"] {
+  background: var(--sage);
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.text-button {
+  font-size: 0.92em;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  padding: 8px 10px;
+}
+
+/* Fine-pointer hover gating (zero sticky hovers on touchscreens) */
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover:not(:disabled) {
+    background: var(--ink-hover);
+    border-color: var(--ink-hover);
+    box-shadow: 0 6px 16px rgba(18, 55, 45, 0.22);
+    transform: translateY(-1px);
+  }
+  .primary:active:not(:disabled) { transform: scale(0.975) translateY(0); }
+  .secondary:hover:not(:disabled) { background: var(--sage); border-color: var(--ink); }
+  .lang:hover:not([aria-pressed="true"]),
+  .mode-btn:hover:not([aria-pressed="true"]),
+  .tool:hover,
+  .text-button:hover { background: var(--sage); }
+  .pick:hover { background: var(--soft); border-color: var(--ink); }
+  .pick.is-selected:hover { background: var(--sage-strong); }
+  summary:hover { background: var(--soft); }
+  .section-link:hover { background: var(--sage); border-color: var(--ink); }
+  .step-pill:hover { background: var(--sage-strong); border-color: var(--ink); }
+  .micro-dot:hover { border-color: var(--ink); background: var(--sage); }
+  .how-grid article:hover { border-color: var(--line-strong); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+}
+
+/* === Header, Demo Strip & Footer === */
+header {
+  background: rgba(255, 254, 251, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 10;
+}
+.header-inner {
+  max-width: 1280px; margin: auto; min-height: 76px;
+  padding: 12px clamp(16px, 3vw, 36px);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.brand {
+  display: flex; align-items: center; gap: 12px; border: 0; background: none;
+  text-align: left; padding: 4px 2px; min-height: 48px; color: var(--ink); border-radius: var(--r-sm);
+}
+.mark {
+  display: grid; place-items: center; background: var(--ink); color: #fff3d6;
+  border-radius: 50% 50% 50% 16%; width: 44px; height: 44px; flex: none;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.2), var(--shadow-xs);
+}
+.brand b { display: block; font-size: 1.12em; letter-spacing: -0.04em; line-height: 1.15; }
+.brand small { display: block; font-size: 0.74em; color: var(--muted); margin-top: 2px; }
+.header-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.language, .pacing-toggle {
+  display: inline-flex; gap: 3px; padding: 3px;
+  border: 1.5px solid var(--line-strong); border-radius: 10px; background: var(--paper);
+}
+.lang, .mode-btn { font-size: 0.84em; min-height: 40px; padding: 6px 13px; border-radius: 7px; border-width: 0; }
+.lang[aria-pressed="true"], .mode-btn[aria-pressed="true"] {
+  background: var(--ink); color: #ffffff; box-shadow: var(--shadow-xs);
+}
+.tool { font-size: 0.85em; min-height: 44px; padding: 8px 11px; border-color: var(--line); background: var(--surface-elevated); }
+
+.demo-strip {
+  border-bottom: 1px solid var(--line);
+  background: var(--sand);
+  font-size: 0.81em;
+  color: var(--text);
+}
+.demo-strip > div {
+  max-width: 1280px; margin: auto; padding: 8px clamp(16px, 3vw, 36px);
+  display: flex; gap: 10px; align-items: center;
+}
+.demo-chip {
+  background: var(--ink); color: #ffffff; font-size: 0.74em; font-weight: 800;
+  letter-spacing: 0.08em; padding: 3px 7px; border-radius: 4px; flex: none;
+}
+
+main { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 36px) 60px; flex: 1; }
+footer {
+  border-top: 1px solid var(--line); width: 100%;
+  padding: 22px max(clamp(16px, 3vw, 36px), calc((100vw - 1208px) / 2));
+  display: flex; gap: 14px; justify-content: space-between; align-items: center;
+  color: var(--muted); background: var(--surface); font-size: 0.84em;
+}
+footer b { display: block; color: var(--ink); font-size: 1.1em; }
+footer span { display: block; max-width: 58ch; }
+
+/* === Public Landing (Direction A + B + C with Choreographed Entrance) === */
+.hero {
+  display: grid; grid-template-columns: 1.04fr 0.96fr;
+  gap: clamp(28px, 5vw, 72px); align-items: center;
+  padding: clamp(32px, 5vw, 64px) 0 clamp(36px, 5vw, 56px);
+}
+.hero-copy { min-width: 0; }
+.kicker {
+  font-size: 0.74em; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--ink); display: inline-flex; align-items: center; gap: 8px;
+  margin: 0 0 18px; padding: 6px 13px; background: var(--sage);
+  border: 1px solid var(--line-strong); border-radius: var(--r-pill);
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.9rem, 5.4vw, 5.15rem); font-weight: 500;
+  line-height: 1.01; letter-spacing: -0.05em; margin: 0 0 22px;
+}
+.hero h1 em { font-weight: 400; color: var(--accent); font-style: italic; }
+.hero .lead { font-size: 1.14em; max-width: 42ch; line-height: 1.66; color: var(--text); margin-bottom: 28px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.hero-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; font-size: 0.85em; color: var(--muted); margin-top: 22px; }
+.hero-foot svg { color: var(--ink); }
+.bullet { color: var(--accent); font-weight: 800; }
+.resume-note {
+  display: flex; gap: 10px; align-items: flex-start; background: var(--sage);
+  border: 1px solid var(--line-strong); padding: 13px 16px;
+  border-radius: var(--r-md); margin-top: 18px; font-size: 0.87em; color: var(--ink);
+}
+.art-wrap { position: relative; min-width: 0; }
+.community-art { width: 100%; height: auto; display: block; border-radius: 24px; border: 1px solid var(--line-strong); box-shadow: var(--shadow-md); }
+.art-caption {
+  display: flex; gap: 14px; align-items: center; background: var(--surface-elevated);
+  margin: -34px 20px 0; position: relative; padding: 15px 18px;
+  border: 1px solid var(--line-strong); border-radius: var(--r-md); box-shadow: var(--shadow-md);
+}
+.art-caption b { display: block; color: var(--ink); font-family: var(--font-display); font-size: 1.16em; letter-spacing: -0.02em; }
+.art-caption small { display: block; color: var(--muted); font-size: 0.81em; line-height: 1.45; margin-top: 2px; }
+.art-mark {
+  color: var(--accent); flex: none; display: grid; place-items: center;
+  width: 44px; height: 44px; border-radius: 11px; background: var(--accent-soft);
+}
+
+/* Choreographed Hero Entrance (total settle < 380ms, zero input blocking) */
+.hero.entering .hero-copy > * { animation: rise-in 260ms var(--ease-out) both; }
+.hero.entering .hero-copy > :nth-child(2) { animation-delay: 40ms; }
+.hero.entering .hero-copy > :nth-child(3) { animation-delay: 80ms; }
+.hero.entering .hero-copy > :nth-child(4) { animation-delay: 115ms; }
+.hero.entering .hero-copy > :nth-child(5) { animation-delay: 145ms; }
+.hero.entering .art-wrap { animation: art-in 320ms 60ms var(--ease-out) both; }
+
+.how { border-top: 1px solid var(--line); padding: 42px 0 48px; }
+.section-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; margin-bottom: 24px; }
+.section-heading h2, .support-grid h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.6rem, 2.7vw, 2.2rem); }
+.how-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.how-grid article {
+  display: flex; align-items: flex-start; gap: 15px; padding: 24px;
+  background: var(--surface-elevated); border: 1px solid var(--line); border-radius: var(--r-md);
+  box-shadow: var(--shadow-xs); min-width: 0;
+  transition: border-color 180ms var(--ease-out), box-shadow 200ms var(--ease-out), transform 180ms var(--ease-out);
+}
+.step-icon {
+  width: 48px; height: 48px; border: 1px solid var(--line-strong); background: var(--sage);
+  color: var(--ink); display: grid; place-items: center; border-radius: 13px; flex: none;
+}
+.number { color: var(--accent); font-size: 0.74em; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.how-grid h3 { font-size: 1.07em; margin: 4px 0 7px; letter-spacing: -0.015em; }
+.how-grid p { font-size: 0.9em; color: var(--muted); line-height: 1.58; }
+
+.support-grid {
+  display: grid; grid-template-columns: 0.84fr 1.16fr;
+  gap: clamp(28px, 4.5vw, 56px); border-top: 1px solid var(--line); padding-top: 42px;
+}
+.support-feature { background: var(--sage); border: 1px solid var(--line-strong); border-radius: var(--r-lg); padding: clamp(22px, 3vw, 32px); align-self: start; box-shadow: var(--shadow-xs); }
+.support-feature svg { color: var(--ink); }
+.support-feature h2 { margin: 14px 0 10px; }
+.support-feature p { color: var(--text); margin-bottom: 22px; }
+.faq h2 { margin-bottom: 14px; }
+details { border-bottom: 1px solid var(--line); }
+summary {
+  cursor: pointer; min-height: 54px; padding: 14px 8px; font-weight: 650; color: var(--ink);
+  line-height: 1.45; list-style: none; display: flex; gap: 12px; align-items: center;
+  justify-content: space-between; border-radius: 6px;
+  transition: background-color 150ms var(--ease-out); -webkit-tap-highlight-color: transparent;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 1.35em; font-weight: 500; flex: none; color: var(--accent); width: 24px; text-align: center; }
+details[open] > summary::after { content: "−"; }
+details > p { padding: 2px 8px 18px; color: var(--muted); font-size: 0.95em; }
+
+/* === Interactive Walkthrough === */
+.walk-page { max-width: 1040px; margin: 24px auto 0; }
+.walk-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-bottom: 16px; color: var(--muted); font-weight: 650; font-variant-numeric: tabular-nums;
+}
+.walk-layout {
+  display: grid; grid-template-columns: 1fr 1.05fr;
+  gap: clamp(24px, 5vw, 68px); align-items: center; padding: 16px 0 40px;
+}
+.walk-visual {
+  min-height: 360px; display: flex; flex-direction: column; align-items: center;
+  justify-content: space-between; gap: 20px; background: var(--sage);
+  border: 1px solid var(--line-strong); border-radius: var(--r-lg); padding: 28px;
+}
+.walk-preview {
+  width: min(100%, 340px); background: var(--surface-elevated); padding: 20px;
+  border: 1px solid var(--line-strong); border-radius: var(--r-md);
+  box-shadow: var(--shadow-md); display: flex; flex-direction: column; gap: 10px; text-align: left;
+}
+.walk-preview h3 { font-size: 0.98em; margin: 2px 0; }
+.walk-preview small { color: var(--muted); font-size: 0.78em; }
+.mini-progress { display: flex; gap: 5px; }
+.mini-progress span { height: 5px; flex: 1; background: var(--sage); border-radius: var(--r-pill); }
+.mini-progress span.on { background: var(--ink); }
+.mini-choice {
+  display: flex; align-items: center; gap: 9px; border: 1.5px solid var(--line-strong);
+  padding: 10px 12px; border-radius: var(--r-sm); font-size: 0.86em; min-height: 46px;
+}
+.mini-choice.selected { background: var(--sage); border-color: var(--ink); font-weight: 700; }
+.mini-input { border: 1.5px solid var(--field); border-radius: var(--r-sm); padding: 10px 12px; font-size: 0.88em; background: var(--surface); color: var(--ink); }
+.mini-review { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding: 6px 0 10px; font-size: 0.86em; }
+.mini-review b { display: block; color: var(--ink); }
+.mini-next {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--ink); color: #ffffff; padding: 10px 13px;
+  border-radius: var(--r-sm); font-size: 0.84em; font-weight: 700; margin-top: 4px;
+}
+.walk-dots { display: flex; gap: 8px; }
+.dot { border: 1.5px solid var(--field); height: 46px; min-width: 46px; padding: 0; border-radius: 50%; background: var(--surface-elevated); font-variant-numeric: tabular-nums; }
+.dot[aria-current="step"] { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+.walk-copy h1 { font-family: var(--font-display); font-size: clamp(2rem, 3.8vw, 3.1rem); margin-bottom: 14px; }
+.walk-copy .lead { font-size: 1.1em; color: var(--muted); margin-bottom: 24px; }
+
+/* === Full-Width Registration Workspace (.v3) === */
+.v3 main { max-width: none; padding: 0 clamp(16px, 3vw, 48px) 52px; }
+.v3 .header-inner, .v3 .demo-strip > div { max-width: none; padding-left: clamp(16px, 3vw, 48px); padding-right: clamp(16px, 3vw, 48px); }
+.v3 .header-inner { min-height: 68px; }
+.v3 footer { padding: 18px clamp(16px, 3vw, 48px); }
+.application-shell { max-width: 1560px; margin: 0 auto; }
+.app-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0 12px; }
+.app-breadcrumb { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 0.88em; color: var(--muted); }
+.app-breadcrumb .text-button { padding-left: 0; }
+.app-breadcrumb strong { color: var(--ink); font-weight: 650; }
+.app-top > .text-button { font-size: 0.86em; }
+
+/* Progress Card & Interactive Step Strip */
+.progress-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 18px 24px 14px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.progress-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; margin-bottom: 12px; }
+.progress-top > div:first-child { min-width: 0; }
+.step-label {
+  font-size: 0.77em; color: var(--accent); font-weight: 800; letter-spacing: 0.05em;
+  text-transform: uppercase; display: block; margin-bottom: 3px; font-variant-numeric: tabular-nums;
+}
+.progress-top strong { display: block; font-size: 1.15em; color: var(--ink); line-height: 1.3; overflow-wrap: anywhere; }
+.count { white-space: normal; text-align: right; max-width: 48%; line-height: 1.35; font-size: 0.84em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.count b { color: var(--ink); font-size: 1.14em; white-space: nowrap; }
+.progress-track { height: 10px; background: var(--sage); border-radius: var(--r-pill); overflow: hidden; border: 1px solid var(--line); }
+.progress-fill { width: 100%; height: 100%; background: var(--ink); border-radius: var(--r-pill); transform-origin: left center; }
+.step-strip { display: flex; gap: 5px; margin-top: 10px; align-items: center; }
+.step-pill {
+  flex: 1 1 0; min-width: 0; height: 12px; padding: 0; border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill); background: var(--paper);
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 140ms var(--ease-out);
+}
+.step-pill.is-done { background: var(--sage-strong); border-color: var(--ink-soft); }
+.step-pill[aria-current="step"] { background: var(--ink); border-color: var(--ink); }
+.progress-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 0.8em; color: var(--muted); }
+.progress-bottom button { font-size: 1em; min-height: 44px; padding: 6px 8px; }
+
+/* Main Form Sheet + Guided Step-by-Step Bar */
+.form-sheet {
+  border: 1px solid var(--line-strong);
+  border-top: 4px solid var(--ink);
+  background: var(--surface-elevated);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+  padding: clamp(22px, 3.2vw, 48px);
+}
+.sheet-heading {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+  padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 24px;
+}
+.sheet-heading h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 2.9vw, 2.7rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  margin-bottom: 8px;
+}
+.sheet-heading p { color: var(--muted); max-width: 68ch; line-height: 1.55; }
+.sheet-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex: none; }
+.sheet-controls > .secondary { min-height: 46px; font-size: 0.85em; padding: 8px 14px; }
+
+/* Guided Micro-Step Sub-Bar (prevents overwhelming form walls) */
+.micro-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  margin-bottom: 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+.micro-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.86em;
+  color: var(--ink);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.micro-pill-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.82em;
+  font-weight: 750;
+}
+.micro-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.micro-dot {
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0 9px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface-elevated);
+  color: var(--ink);
+  font-size: 0.78em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 130ms var(--ease-out);
+}
+.micro-dot.is-done { background: var(--sage); border-color: var(--ink-soft); }
+.micro-dot[aria-current="step"] { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+
+.practice-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 13px 16px; border: 1px solid #d5bf96; border-radius: var(--r-md);
+  background: var(--warm-banner); color: var(--warm-ink); margin-bottom: 24px; font-size: 0.88em; font-weight: 600;
+}
+.practice-bar span { display: flex; align-items: center; gap: 9px; }
+.practice-bar > div { display: flex; gap: 8px; flex-wrap: wrap; }
+.practice-bar button { font-size: 0.9em; min-height: 44px; padding: 7px 13px; }
+
+/* Field Grid & Controls */
+.field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 38px; align-items: start; }
+.field-grid.is-guided-single { grid-template-columns: minmax(0, 1fr); max-width: 960px; }
+.field { min-width: 0; margin: 0; padding: 0; border: 0; display: block; scroll-margin: 96px 0 120px 0; }
+.field.wide { grid-column: 1 / -1; }
+.field-head-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.field-label, .field legend {
+  display: block; font-size: 1.04em; font-weight: 700; line-height: 1.4;
+  color: var(--ink); padding: 0; margin-bottom: 6px; max-width: 100%; overflow-wrap: anywhere;
+}
+.field legend.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.selection-badge {
+  display: inline-flex; align-items: center; font-size: 0.78em; font-weight: 700;
+  padding: 3px 11px; border-radius: var(--r-pill); background: var(--sage);
+  color: var(--ink); border: 1px solid var(--line-strong); font-variant-numeric: tabular-nums;
+}
+.optional { font-size: 0.78em; color: var(--muted); font-weight: 500; }
+.required { color: var(--accent); font-weight: 800; }
+.field-hint { color: var(--muted); font-size: 0.86em; line-height: 1.5; margin: 0 0 10px; }
+.field-hint:empty { display: none; }
+
+/* Native Inputs — min 16px to prevent iOS focus auto-zoom */
+.field input:not([type="checkbox"]):not([type="radio"]), .field select, .field textarea {
+  width: 100%; min-height: 56px; font-size: max(1rem, 16px); color: var(--ink);
+  background: var(--surface); border: 1.5px solid var(--field);
+  border-radius: var(--r-sm); padding: 12px 15px; min-width: 0; max-width: 100%;
+  scroll-margin: 96px 0 120px 0;
+  transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out), background-color 150ms var(--ease-out);
+}
+.field input:not([type="checkbox"]):not([type="radio"]):focus-visible, .field select:focus-visible, .field textarea:focus-visible {
+  border-color: var(--ink); background: var(--surface-elevated);
+  box-shadow: 0 0 0 3px rgba(163, 67, 30, 0.22);
+  outline: 2px solid var(--focus); outline-offset: 1px;
+}
+.field input:disabled, .field textarea:disabled { background: var(--soft); color: var(--muted); opacity: 0.75; }
+.field select { appearance: auto; padding-right: 12px; }
+.field textarea { resize: vertical; min-height: 100px; }
+.field input[type="date"] { display: block; }
+.field.invalid :is(input, select, textarea)[aria-invalid="true"] { border-color: var(--error); background: var(--error-bg); }
+
+/* Searchable Barangay Filter Bar */
+.select-filter-wrap { display: flex; flex-direction: column; gap: 8px; }
+.select-filter-box { position: relative; display: flex; align-items: center; }
+.select-filter-icon { position: absolute; left: 13px; color: var(--muted); pointer-events: none; display: inline-flex; }
+.field input.select-filter-input { min-height: 48px; padding: 9px 13px 9px 40px; background: var(--paper); border-style: dashed; }
+.select-filter-status { font-size: 0.8em; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Radio & Checkbox Choice Cards */
+.options { display: flex; flex-wrap: wrap; gap: 10px; }
+.pick {
+  display: flex; gap: 12px; align-items: center; min-height: 58px; flex: 1 1 140px;
+  border: 1.5px solid var(--field); border-radius: 11px; padding: 13px 16px; cursor: pointer;
+  background: var(--surface); color: var(--ink); font-weight: 560; line-height: 1.42;
+  min-width: 0; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), box-shadow 160ms var(--ease-out), transform 130ms var(--ease-out);
+}
+.pick:active { transform: scale(0.985); }
+.pick.is-selected {
+  background: var(--sage);
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink), var(--shadow-sm);
+  font-weight: 660;
+}
+.pick input, .none-option input {
+  appearance: auto; width: 22px; height: 22px; min-width: 22px; min-height: 22px;
+  flex: 0 0 22px; accent-color: var(--ink); margin: 0; cursor: pointer;
+}
+.pick span { overflow-wrap: anywhere; min-width: 0; }
+.pick:focus-within, .none-option:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.pick input:focus-visible, .none-option input:focus-visible { outline: none; }
+.pick small { display: block; color: var(--muted); font-weight: 450; margin-top: 5px; font-size: 0.85em; }
+.role-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.role-options .pick { align-items: flex-start; min-height: 132px; padding: 22px; font-size: 1.05em; }
+.role-options .pick input { margin-top: 3px; }
+.role-medallion {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 9px;
+  background: var(--paper-warm); color: var(--ink); margin-bottom: 10px;
+}
+.pick.is-selected .role-medallion { background: var(--ink); color: #ffffff; }
+.multi-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.multi-options .pick { font-size: 0.96em; }
+.none-option {
+  display: inline-flex; gap: 10px; align-items: center; min-height: 48px;
+  font-size: 0.88em; color: var(--muted); cursor: pointer; padding: 6px 4px;
+  margin-top: 6px; border-radius: 6px; font-weight: 550;
+}
+.other-box {
+  margin-top: 14px; max-width: 720px; padding: 14px 16px;
+  background: var(--paper); border: 1px solid var(--line-strong); border-radius: var(--r-sm);
+}
+.other-box label { display: block; font-weight: 650; color: var(--ink); margin-bottom: 6px; font-size: 0.92em; }
+
+/* Explicit Non-Destructive Reuse Prompts */
+.reuse-answer {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  margin: 0 0 16px; padding: 13px 15px; background: var(--sage);
+  border: 1px solid var(--line-strong); border-radius: var(--r-md);
+}
+.reuse-answer button { max-width: 100%; text-align: left; justify-content: flex-start; min-height: 46px; padding: 9px 14px; font-size: 0.9em; }
+.reuse-answer small { color: var(--muted); font-size: 0.83em; }
+
+/* Validation & Error Summary */
+.inline-error { color: var(--error); font-size: 0.87em; font-weight: 680; margin-top: 8px; display: flex; align-items: flex-start; gap: 6px; }
+.inline-error[hidden] { display: none; }
+.error-summary {
+  background: var(--error-bg); border: 1.5px solid var(--error); border-left: 5px solid var(--error);
+  padding: 14px 16px; border-radius: var(--r-sm); color: var(--error); margin-bottom: 24px; font-weight: 700;
+}
+
+/* Form Footer Actions */
+.form-actions { display: flex; align-items: center; justify-content: space-between; gap: 14px; border-top: 1px solid var(--line); padding: 22px 0 0; margin-top: 34px; }
+.form-actions .next { min-width: 215px; }
+.action-hint { color: var(--muted); font-size: 0.8em; text-align: center; }
+.next-cue { font-size: 0.82em; color: var(--muted); text-align: right; margin: 10px 0 0; line-height: 1.4; }
+
+/* Collapsible Review Step */
+.review-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; color: var(--muted); font-size: 0.88em; }
+.review-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.review-section { border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface-elevated); min-width: 0; overflow: hidden; }
+.review-section summary { padding: 14px 16px; background: var(--paper); border-bottom: 1px solid var(--line); border-radius: 0; min-height: 56px; }
+.review-section:not([open]) summary { border-bottom: 0; }
+.review-head-inline { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-width: 0; }
+.review-head-inline h2 { font-size: 1.08em; letter-spacing: -0.02em; }
+.review-body { padding: 6px 16px 14px; }
+.review-edit-row { display: flex; justify-content: flex-end; padding: 6px 0 4px; }
+.review-edit-row button { min-height: 44px; font-size: 0.86em; }
+.review-section dl { margin: 0; }
+.review-section dl > div { padding: 10px 0; border-bottom: 1px solid var(--soft); }
+.review-section dl > div:last-child { border-bottom: 0; }
+.review-section dt { font-size: 0.82em; color: var(--muted); margin-bottom: 3px; }
+.review-section dd { margin: 0; font-weight: 650; color: var(--ink); overflow-wrap: anywhere; white-space: pre-wrap; line-height: 1.5; }
+
+/* Declaration & Completion + Notification Readiness Preview */
+.declaration { background: var(--paper); border: 1px solid var(--line-strong); border-radius: var(--r-md); padding: clamp(18px, 2.5vw, 28px); margin-bottom: 26px; }
+.declaration h2 { font-size: 1.25em; margin-bottom: 12px; }
+.declaration p { margin: 0 0 12px; max-width: 88ch; }
+.declaration .demo-warning { font-size: 0.88em; color: var(--muted); margin-bottom: 0; padding-top: 8px; border-top: 1px solid var(--line); }
+.narrow { max-width: 680px; margin: 34px auto 0; }
+.panel { min-width: 0; background: var(--surface-elevated); border: 1px solid var(--line-strong); border-radius: var(--r-lg); padding: clamp(22px, 3.2vw, 40px); box-shadow: var(--shadow-md); }
+.done { text-align: center; }
+.done h1 { font-family: var(--font-display); margin-bottom: 12px; }
+.done > p { color: var(--muted); max-width: 52ch; margin: 0 auto; }
+.done .hero-actions { justify-content: center; margin-top: 24px; }
+.success-icon { position: relative; width: 86px; height: 86px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); background: var(--sage); margin: 0 auto 20px; }
+.success-icon svg { width: 80px; height: 80px; }
+.success-ring { stroke-dasharray: 208; stroke-dashoffset: 0; animation: ring-in 420ms var(--ease-out) both; }
+.success-tick { stroke-dasharray: 55; stroke-dashoffset: 0; animation: tick-in 320ms 140ms var(--ease-out) both; }
+.ref-card {
+  border: 1.5px solid var(--line-strong); border-radius: var(--r-md); padding: 20px;
+  margin: 24px 0 14px; display: flex; align-items: center; flex-direction: column; gap: 10px; background: var(--paper);
+}
+.ref-card strong { font-size: 1.65em; letter-spacing: 0.04em; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ref-card small { color: var(--muted); }
+.copy-feedback { font-size: 0.86em; color: var(--ink); font-weight: 600; line-height: 1.4; }
+.copy-feedback:empty { display: none; }
+
+.notify-preview {
+  text-align: left;
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: var(--r-md);
+  background: var(--sage);
+  border: 1px solid var(--line-strong);
+  font-size: 0.88em;
+}
+.notify-preview h2 { font-size: 1em; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+.notify-preview p { color: var(--text); margin-bottom: 8px; }
+.notify-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.notify-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 11px; border-radius: var(--r-pill);
+  background: var(--surface-elevated); border: 1px solid var(--line-strong);
+  color: var(--ink); font-weight: 650; font-size: 0.85em;
+}
+.notify-preview details { border-bottom: 0; margin-top: 6px; }
+.notify-preview summary { min-height: 44px; padding: 8px 4px; font-size: 0.9em; }
+.notify-sample {
+  background: var(--surface-elevated); border: 1px solid var(--line);
+  border-radius: var(--r-sm); padding: 12px; font-size: 0.9em; color: var(--text); white-space: pre-wrap;
+}
+
+/* Native Dialog & Toast */
+dialog {
+  width: min(620px, calc(100% - 28px)); max-height: 86dvh; border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg); padding: 0; background: var(--surface-elevated); color: var(--text);
+  box-shadow: var(--shadow-lg); overscroll-behavior: contain;
+}
+dialog::backdrop { background: rgba(14, 40, 32, 0.56); backdrop-filter: blur(2px); }
+dialog[open] { animation: dialog-in 210ms var(--ease-drawer) both; }
+.dialog-inner { padding: 24px; }
+.dialog-top { display: flex; justify-content: flex-end; margin: -8px -8px 4px; }
+.dialog-top button { min-width: 44px; min-height: 44px; }
+.dialog-inner h2 { font-family: var(--font-display); font-size: 1.48em; margin-bottom: 10px; }
+.dialog-inner > p { margin-bottom: 14px; color: var(--muted); }
+.dialog-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.dialog-buttons button[aria-pressed="true"] { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+.confirm-summary {
+  display: flex; align-items: flex-start; gap: 12px; padding: 15px;
+  background: var(--sage); border: 1px solid var(--line-strong); border-radius: var(--r-md); margin: 16px 0; color: var(--ink);
+}
+.confirm-summary p { font-size: 0.87em; margin-top: 4px; color: var(--text); }
+.section-list { display: grid; gap: 8px; }
+.section-link { justify-content: flex-start; text-align: left; width: 100%; min-height: 54px; border-color: var(--line); background: var(--surface); padding: 9px 13px; }
+.section-link[aria-current="step"] { background: var(--sage); border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.section-link > span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.section-link small { font-size: 0.78em; color: var(--muted); }
+.section-number {
+  display: grid; place-items: center; border: 1.5px solid var(--field); border-radius: 50%;
+  width: 32px; height: 32px; flex: none; font-size: 0.85em; font-variant-numeric: tabular-nums;
+}
+.section-link[aria-current="step"] .section-number { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+.toast {
+  position: fixed; top: max(14px, env(safe-area-inset-top)); right: 18px;
+  display: flex; gap: 10px; align-items: center; background: var(--ink); color: #ffffff;
+  padding: 12px 18px; border-radius: var(--r-md); box-shadow: var(--shadow-lg); z-index: 30;
+  max-width: min(440px, calc(100% - 32px)); font-size: 0.88em; font-weight: 600;
+  opacity: 0; pointer-events: none; transform: translateY(-10px) scale(0.97);
+  transition: opacity 180ms var(--ease-out), transform 220ms var(--ease-out);
+}
+.toast.show { opacity: 1; transform: translateY(0) scale(1); }
+.toast-icon { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.75); flex-shrink: 0; }
+
+/* === Compositor-Only Choreographed Keyframes === */
+.form-sheet.entering, .walk-layout.entering, .done.entering { animation: step-forward 240ms var(--ease-out) both; }
+.form-sheet.enter-back, .walk-layout.enter-back { animation: step-back 240ms var(--ease-out) both; }
+.form-sheet.entering .field-grid > .field { animation: field-stagger 220ms var(--ease-out) both; }
+.form-sheet.entering .field-grid > .field:nth-child(2) { animation-delay: 28ms; }
+.form-sheet.entering .field-grid > .field:nth-child(3) { animation-delay: 54ms; }
+.form-sheet.entering .field-grid > .field:nth-child(4) { animation-delay: 78ms; }
+.field.revealed, .other-box.revealed { animation: field-reveal 200ms var(--ease-out) both; }
+
+@keyframes rise-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes art-in { from { opacity: 0; transform: translateY(12px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes step-forward { from { opacity: 0.35; transform: translateX(14px) scale(0.994); } to { opacity: 1; transform: translateX(0) scale(1); } }
+@keyframes step-back { from { opacity: 0.35; transform: translateX(-14px) scale(0.994); } to { opacity: 1; transform: translateX(0) scale(1); } }
+@keyframes field-stagger { from { opacity: 0.25; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes field-reveal { from { opacity: 0.25; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(8px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes ring-in { from { stroke-dashoffset: 208; } to { stroke-dashoffset: 0; } }
+@keyframes tick-in { from { stroke-dashoffset: 55; } to { stroke-dashoffset: 0; } }
+
+/* Large Text Reflow Overrides */
+.site.large .field input:not([type="checkbox"]):not([type="radio"]),
+.site.large .field select,
+.site.large .field textarea { min-height: 62px; }
+.site.large .multi-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.site.large .role-options { grid-template-columns: 1fr; }
+
+/* === Responsive Breakpoints === */
+@media (max-width: 980px) {
+  .multi-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .role-options { grid-template-columns: 1fr; }
+  .role-options .pick { min-height: 76px; }
+  .how-grid { grid-template-columns: 1fr; }
+  .support-grid { grid-template-columns: 1fr; }
+  .site.large .field-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .header-inner { padding: 10px 14px; min-height: 64px; gap: 8px; flex-wrap: wrap; }
+  .brand b { font-size: 1.03em; }
+  .mark { width: 38px; height: 38px; }
+  .demo-strip > div { padding: 8px 14px; align-items: flex-start; }
+  .v3 main, main { padding: 0 12px 28px; }
+  .hero { grid-template-columns: 1fr; gap: 26px; padding: 26px 0 32px; }
+  .hero-actions { display: grid; grid-template-columns: 1fr; }
+  .hero-actions button { width: 100%; }
+  .art-caption { margin: -22px 12px 0; padding: 12px 14px; }
+  .walk-layout { grid-template-columns: 1fr; gap: 22px; }
+  .walk-visual { min-height: 0; padding: 18px; }
+  .app-breadcrumb strong, .app-breadcrumb > span { display: none; }
+  .progress-card { padding: 14px; margin-bottom: 14px; }
+  .step-strip { display: none; }
+  .progress-bottom > span { max-width: 58%; line-height: 1.35; }
+  .form-sheet { padding: 20px 15px; border-radius: var(--r-md); }
+  .sheet-heading { gap: 10px; margin-bottom: 18px; padding-bottom: 16px; }
+  .sheet-heading h1 { font-size: 1.72rem; }
+  .sheet-controls { width: 100%; justify-content: space-between; }
+  .micro-bar { padding: 10px 12px; gap: 8px; }
+  .field-grid, .review-list { grid-template-columns: 1fr; gap: 24px; }
+  .field.wide { grid-column: auto; }
+  .options, .multi-options, .role-options, .site.large .multi-options { display: grid; grid-template-columns: 1fr; gap: 9px; }
+  .form-actions {
+    position: sticky; bottom: 0; background: var(--surface-elevated); z-index: 5;
+    margin: 26px -15px -20px; padding: 14px 15px max(14px, env(safe-area-inset-bottom));
+    border-radius: 0 0 var(--r-md) var(--r-md); box-shadow: 0 -6px 18px rgba(18, 55, 45, 0.09); align-items: stretch;
+  }
+  .form-actions .action-hint { display: none; }
+  .form-actions .next { min-width: 0; flex: 1; padding: 12px 14px; }
+  .site.large .form-actions { position: static; margin: 26px 0 0; padding: 16px 0 0; box-shadow: none; }
+  .site.large .sheet-heading { flex-direction: column; }
+  .next-cue { text-align: left; }
+  .practice-bar { flex-direction: column; align-items: stretch; }
+  .dialog-inner { padding: 18px; }
+  .dialog-buttons > * { flex: 1 1 100%; }
+  .reuse-answer button { width: 100%; }
+  .toast { top: max(8px, env(safe-area-inset-top)); right: 12px; max-width: calc(100% - 24px); }
+  footer { flex-direction: column; align-items: flex-start; padding: 18px 14px; }
+}
+@media (max-width: 360px) {
+  .header-controls { width: 100%; justify-content: space-between; gap: 6px; }
+  .header-controls .lang { padding: 6px 9px; }
+  .header-controls .tool { padding: 6px 8px; font-size: 0.78em; }
+  .sheet-heading { flex-direction: column; }
+  .sheet-controls { flex-direction: column; align-items: flex-start; }
+}
+
+/* === Accessibility Overrides: Reduced Motion & Forced Colors === */
+@media (prefers-reduced-motion: reduce) {
+  .site *, .site *::before, .site *::after {
+    animation-name: none !important; animation-duration: 0.01ms !important;
+    transition: none !important; scroll-behavior: auto !important;
+  }
+  .site button:active, .site .pick:active, .site .primary:hover, .site .how-grid article:hover { transform: none !important; }
+}
+.site.quiet-motion *, .site.quiet-motion *::before, .site.quiet-motion *::after {
+  animation-name: none !important; animation-duration: 0.01ms !important;
+  transition: none !important; scroll-behavior: auto !important;
+}
+.site.quiet-motion button:active, .site.quiet-motion .pick:active, .site.quiet-motion .primary:hover, .site.quiet-motion .how-grid article:hover { transform: none !important; }
+@media (forced-colors: active) {
+  .progress-fill, .step-pill[aria-current="step"], .micro-dot[aria-current="step"], .lang[aria-pressed="true"], .mode-btn[aria-pressed="true"], .dot[aria-current="step"] {
+    forced-color-adjust: none; background: Highlight; color: HighlightText;
+  }
+  .pick.is-selected { outline: 2px solid Highlight; }
+}
+</style></head><body><div id="app"></div><script type="module">// Source: supplied 22-page Google Forms PDF, questions 1–54. Canonical options remain English.
+export const escapeHTML=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export const normalizePhone=value=>{let v=String(value??'').trim().replace(/[\s()-]/g,'');if(/^\+639\d{9}$/.test(v))v='0'+v.slice(3);return /^09\d{9}$/.test(v)?v:''};
+const opts=s=>s.split('|').map(x=>{let [value,ceb]=x.split('~');return {value,en:value,ceb:ceb||value}});
+const yes=opts('Yes~Oo|No~Dili');
+const relations=opts('Parent~Ginikanan|Spouse~Bana / Asawa|Child~Anak|Sibling~Igsoon|Grandparent~Lolo / Lola|Other Relative~Ubang paryente|Caregiver/Caretaker|Legal Guardian');
+const areas=opts('Health~Panglawas|Livelihood~Panginabuhian|Education~Edukasyon|Sports~Sports|Arts and Culture~Sining ug kultura|Disaster Risk Reduction and Response|Advocacy and Awareness|Community Outreach|Environmental Programs~Mga programa sa kalikopan|Youth Programs~Mga programa sa kabatan-onan|Senior PWD Programs|Digital Literacy|Leadership Development|Fundraising|Other~Uban pa');
+const barangays=opts('Balaygtiki|Bitoon|Bulak|Bullogan|Calaboon|Camboang|Candabong|Cogon|Cotcoton|Doldol|Ilaya (Poblacion)|Kabalaasnan|Kabatbatan|Kambanog|Kang-actol|Kanghalo|Kanghumaod|Kanguha|Kantangkas|Kanyuko|Kolabtingon|Lawaan|Li-ong|Manlapay|Masa|Matalao|Paculob|Panlaan|Pawa|Poblacion Central|Poblacion Looc|Poblacion Sima|Tangil|Tapon|Tubod-Bitoon|Tubod-Dugoan|Ungcoy');
+const Q=(id,step,en,ceb,type='text',extra={})=>({id,step,en,ceb,type,required:true,...extra});
+const O=(s)=>({options:opts(s)});
+export const questions=[
+Q(1,'role','Who is filling out this form?','Kinsa ang nag-answer ani nga form?','radio',{options:[{value:'member',en:'PWD member — applying for myself',ceb:'PWD member — para sa akong kaugalingon'},{value:'caregiver',en:'PWD caregiver / caretaker',ceb:'Caregiver / tig-atiman sa PWD'},{value:'relative',en:'PWD parent / guardian or relative',ceb:'Ginikanan, guardian o paryente sa PWD'}]}),
+Q(2,'representative','Your full name','Imong tibuok pangalan','text',{example:'Maria Sample Reyes'}),
+Q(3,'representative','Your relationship to the PWD','Unsa imong relasyon sa PWD?','select',{options:relations}),
+Q(4,'representative','Your mobile number','Imong cellphone number','tel',{none:true,example:'0912 345 6789'}),
+Q(5,'representative','Alternative contact number','Laing contact number','tel',{none:true,optional:true,example:'0912 345 6789'}),
+Q(6,'representative','Email address','Email address','email',{optional:true,none:true,example:'sample@example.com'}),
+Q(7,'representative','Complete address','Kompletong address','textarea',{example:'Purok Sample, Dumanjug, Cebu'}),
+Q(8,'profile','Last name','Apelyido','text',{example:'Reyes'}),Q(9,'profile','First name','Unang pangalan','text',{example:'Alex'}),Q(10,'profile','Middle name','Middle name','text',{required:false,example:'Santos'}),
+Q(11,'profile','Suffix','Suffix','select',O('None~Wala|Jr.|Sr.|II|III|IV|V|Others~Uban pa')),
+Q(12,'profile','Sex','Sekso','radio',O('Male~Lalaki|Female~Babaye|Intersex')),
+Q(13,'profile','Date of birth','Petsa sa pagkatawo','date',{example:'1985-01-07'}),
+Q(14,'profile','Civil status','Civil status','select',O('Single~Ulitawo / Dalaga|Married~Minyo|Partnered~Naay partner|Widower~Balo|Separated~Bulag|Annulled|Others~Uban pa')),
+Q(15,'profile','Citizenship','Citizenship','radio',{...O('Filipino|Other~Uban pa'),other:true}),
+Q(16,'contact','PWD member’s mobile number','Cellphone number sa PWD','tel',{none:true,example:'0912 345 6789'}),
+Q(17,'contact','Alternative contact number','Laing contact number','tel',{none:true,optional:true,example:'0912 345 6789'}),
+Q(18,'contact','Email address','Email address','email',{optional:true,none:true,example:'sample@example.com'}),
+Q(19,'address','Residential address','Address sa gipuy-an','textarea',{example:'House no. 12, Purok Sample',hint:['House / lot number, street, purok or sitio.','House / lot no., dalan, purok o sitio.']}),
+Q(20,'address','Barangay','Barangay','select',{options:barangays}),
+Q(21,'disability','Do you have a valid PWD ID?','Naa kay valid nga PWD ID?','radio',O('Yes~Oo|No~Wala|Application in Process~Giproseso pa ang application')),
+Q(22,'disability','Disability classification','Classification sa disability','radio',O('Apparent (Visible)~Makita (Apparent)|Non-apparent (Invisible)~Dili makita (Non-apparent)')),
+Q(23,'disability','Type of disability','Matang sa disability','multi',{...O('Physical Disability (Orthopedic)|Visual Disability|Hearing Disability|Speech and Language Disability|Intellectual Disability|Learning Disability|Psychosocial Disability|Autism Spectrum Disorder (ASD)|Chronic Illness|Rare Disease|Cancer|Multiple Disabilities|Other~Uban pa'),other:true}),
+Q(24,'disability','Cause of disability','Hinungdan sa disability','select',O('Congenital/Inborn~Sukad pagkatawo|Illness or Disease~Sakit|Injury~Injury|Accident~Aksidente|Age-related~Tungod sa edad|Others~Uban pa')),
+Q(25,'daily','Functional limitations','Mga kalisod sa adlaw-adlaw','multi',{...O('Difficulty Walking or Moving~Lisod maglakaw o molihok|Difficulty Seeing~Lisod makakita|Difficulty Hearing~Lisod makadungog|Difficulty Speaking or Communicating~Lisod mosulti o makigkomunikar|Difficulty Learning or Understanding~Lisod makat-on o makasabot|Difficulty Remembering or Concentrating~Lisod mahinumdom o mag-focus|Difficulty with Self-care~Lisod moatiman sa kaugalingon|Difficulty Performing Daily Activities~Lisod mohimo sa adlaw-adlaw nga buluhaton|Other~Uban pa'),other:true}),
+Q(26,'daily','Assistive devices used','Mga assistive device nga gigamit','multi',{...O('None~Wala|Wheelchair|Walker|Crutches|Cane|White Cane|Prosthetic Limb|Orthosis/Brace|Hearing Aid|Cochlear Implant|Eyeglasses~Antipara|Low Vision Device|Communication Device|Other~Uban pa'),other:true,exclusiveNone:true}),
+Q(27,'education','Highest educational attainment','Pinakataas nga natapos o naabot sa pag-eskwela','select',O("No Formal Education~Walay formal nga edukasyon|Elementary Level|Elementary Graduate|Junior High School Level|Junior High School Graduate|Senior High School Level|Senior High School Graduate|Vocational/Technical|College Level|College Graduate|Master's Level|Master's Degree|Doctorate Level|Doctorate Degree|Others~Uban pa")),
+Q(28,'education','Currently studying?','Nag-eskwela pa ba ka karon?','radio',{options:yes}),Q(29,'education','School / institution','Ngalan sa eskwelahan','text',{when:[28,'Yes'],none:true,example:'Sample Learning Center'}),
+Q(30,'employment','Employment status','Kahimtang sa trabaho','select',O('Employed (Regular)~Regular nga empleyado|Employed (Contractual)~Contractual nga empleyado|Self-employed|Freelancer|Farmer~Mag-uuma|Fisherfolk~Mangingisda|Student~Estudyante|Homemaker~Nag-atiman sa panimalay|Unemployed~Walay trabaho|Retired~Retirado|Others~Uban pa')),
+Q(31,'employment','Occupation','Trabaho','text',{none:true,optional:true,when:[30,['Employed (Regular)','Employed (Contractual)','Self-employed','Freelancer','Farmer','Fisherfolk','Student','Homemaker','Others']],example:'Baker'}),Q(32,'employment','Employer / business name','Ngalan sa employer o negosyo','text',{none:true,optional:true,when:[30,['Employed (Regular)','Employed (Contractual)','Self-employed','Freelancer','Farmer','Fisherfolk','Student','Homemaker','Others']],example:'Sample Bakery'}),
+Q(33,'employment','Monthly household income','Bulanang kita sa panimalay','select',O('Below ₱1,000~Ubos sa ₱1,000|₱1,000–₱4,999|₱5,000–₱9,999|₱10,000–₱19,999|₱20,000–₱39,999|₱40,000–₱59,999|₱60,000 and above~₱60,000 pataas|Prefer not to answer~Dili gusto motubag')),
+Q(34,'livelihood','Skills, talents, licenses or certifications','Skills, talento, lisensya o certificates','textarea',{none:true,optional:true,example:'Baking, computer skills'}),
+Q(35,'livelihood','Livelihood interests','Mga panginabuhian nga interesado ka','multi',{...O('Farming~Pag-uma|Fishing~Pagpangisda|Livestock Raising~Pagbuhi og hayop|Food Processing|Baking|Cooking~Pagluto|Tailoring~Panahi|Handicrafts|Retail Store~Tindahan|Online Selling|Beauty Services|Computer Services|Digital Skills|Tourism|Other~Uban pa'),other:true}),
+Q(36,'livelihood','Interested in livelihood training?','Interesado ka sa livelihood training?','radio',{options:yes}),
+Q(37,'health','Regularly undergo therapy?','Regular ka ba nga mag-therapy?','radio',{options:yes}),
+Q(38,'health','If yes, type of therapy','Kung oo, unsang klase sa therapy?','radio',{...O('Physical Therapy|Occupational Therapy|Speech Therapy|Psychological Therapy|Other~Uban pa'),required:false,other:true,when:[37,'Yes']}),
+Q(39,'health','Areas of interest (health and support)','Mga programa nga interesado ka (health ug support)','multi',{options:areas,other:true}),
+Q(40,'health','Do you require a caregiver?','Kinahanglan ka og tig-atiman?','radio',{options:yes}),
+Q(41,'health','Do you need help with daily activities?','Kinahanglan kag tabang sa adlaw-adlaw nga buluhaton?','radio',{options:yes}),
+Q(42,'support','Current priority needs','Mga panginahanglan nimo karon','multi',{...O('Medical Assistance~Tabang medikal|Medicines~Tambal|Hospital Assistance~Tabang sa ospital|Assistive Devices|Physical Therapy|Occupational Therapy|Speech Therapy|Livelihood Assistance~Tabang sa panginabuhian|Employment Assistance~Tabang sa pagpangita og trabaho|Educational Assistance~Tabang sa pag-eskwela|Scholarship|Transportation Assistance~Tabang sa transportasyon|Food Assistance~Tabang sa pagkaon|Skills Training|Financial Assistance~Pinansyal nga tabang|Counseling|Legal Assistance|Home Visitation~Pagbisita sa balay|Other~Uban pa'),other:true}),
+Q(43,'emergency','Emergency contact’s full name','Tibuok pangalan sa emergency contact','text',{example:'Jamie Sample Cruz'}),
+Q(44,'emergency','Relationship to the PWD','Relasyon sa PWD','select',O('Parent~Ginikanan|Spouse~Bana / Asawa|Child~Anak|Sibling~Igsoon|Grandparent~Lolo / Lola|Relative~Paryente|Caregiver~Tig-atiman|Guardian|Others~Uban pa')),
+Q(45,'emergency','Mobile number','Cellphone number','tel',{example:'0912 345 6789'}),Q(46,'emergency','Alternative contact number','Laing contact number','tel',{none:true,optional:true,example:'0912 345 6789'}),Q(47,'emergency','Complete address','Kompletong address','textarea',{example:'Purok Sample, Dumanjug, Cebu'}),
+Q(48,'community','Are you a member of a PWD association?','Miyembro na ka sa PWD association?','radio',{options:yes}),Q(49,'community','Name of PWD association','Ngalan sa PWD association','text',{when:[48,'Yes'],none:true,example:'Sample PWD Association'}),
+Q(50,'community','Interested in volunteering?','Interesado ka mag-volunteer?','radio',{options:yes}),Q(51,'community','Interested in serving as a barangay or federation officer?','Interesado ka mahimong barangay o federation officer?','radio',{options:yes}),
+Q(52,'community','Areas of interest (federation participation)','Mga programa nga interesado ka (federation)','multi',{options:areas,other:true}),Q(53,'community','Additional comments, needs or suggestions','Ubang komento, panginahanglan o sugyot','textarea',{none:true,optional:true,example:'More accessible community activities'}),
+Q(54,'consent','Consent and declaration','Pagtugot ug deklarasyon','radio',{options:[{value:'agree',en:'I agree',ceb:'Mouyon ko'},{value:'disagree',en:'I disagree',ceb:'Dili ko mouyon'}]})
+];
+export const sectionInfo={role:['Getting started','Pagsugod','Choose who is completing the registration.','Pilia kung kinsa ang nag-answer sa registration.'],representative:['Representative details','Impormasyon sa representative','Tell us about the person helping the PWD member.','Ibutang ang impormasyon sa tawo nga nagtabang sa PWD.'],profile:['PWD member profile','Profile sa PWD','Use the member’s details, not the representative’s.','Impormasyon sa PWD member ang ibutang dinhi.'],contact:['Contact details','Contact details','A mobile number is preferred; no Gmail sign-in is needed.','Mas maayo kung naay cellphone number. Dili kinahanglan mag-sign in sa Gmail.'],address:['Home address','Address sa balay','Choose the barangay and enter the residential address.','Pilia ang barangay ug ibutang ang address sa gipuy-an.'],disability:['Disability information','Impormasyon sa disability','Choose the options that apply to the PWD member.','Pilia ang mga tubag nga angay sa PWD member.'],daily:['Daily life & assistive devices','Adlaw-adlaw ug assistive devices','Tell us about daily challenges and devices used.','Ibutang ang mga kalisod ug mga device nga gigamit.'],education:['Education','Edukasyon','Tell us about schooling.','Ibutang ang impormasyon bahin sa pag-eskwela.'],employment:['Work & household income','Trabaho ug kita sa panimalay','Choose the current situation. You can decline the income question.','Pilia ang kahimtang karon. Pwede dili motubag sa kita.'],livelihood:['Skills & livelihood','Skills ug panginabuhian','Tell us what you can do and what you want to learn.','Ibutang imong skills ug unsa imong gustong makat-onan.'],health:['Health & support','Panglawas ug suporta','Tell us about therapy and support in daily life.','Ibutang ang therapy ug tabang nga gikinahanglan.'],support:['Priority needs','Mga panginahanglan','Select the support that matters most right now.','Pilia ang tabang nga labing gikinahanglan karon.'],emergency:['Emergency contact','Emergency contact','Someone the federation may reach in an emergency.','Tawo nga mahimong makontak kung naay emergency.'],community:['Federation participation','Pag-apil sa federation','Tell us how you would like to participate.','Ibutang kung unsa imong gustong apilan.'],review:['Review your answers','Tan-awa imong mga tubag','Check each section and edit anything before continuing.','I-check ang matag section ug usba kung naay sayop.'],consent:['Consent & declaration','Pagtugot ug deklarasyon','Read the declaration before choosing whether to agree.','Basaha ang deklarasyon una ka mopili kung mouyon ka.']};
+export const initial=()=>({});
+export const activeQuestions=d=>questions.filter(q=>(q.step!=='representative'||['caregiver','relative'].includes(d[1]))&&(!q.when||(Array.isArray(q.when[1])?q.when[1].includes(d[q.when[0]]):d[q.when[0]]===q.when[1])));
+// Clear hidden answers instead of retaining irrelevant sensitive information in the draft.
+export function pruneInactive(d){const active=new Set(activeQuestions(d).map(q=>q.id));for(const q of questions){const k=q.id+'-other';if(!active.has(q.id)){delete d[q.id];delete d[k];}else if(q.other&&!(Array.isArray(d[q.id])?d[q.id].includes('Other'):d[q.id]==='Other'))delete d[k];}return d;}
+export const stepsFor=d=>[...new Set(activeQuestions(d).map(q=>q.step))].flatMap(s=>s==='consent'?['review','consent']:[s]);
+export function errorsFor(step,d){const errors={};for(const q of activeQuestions(d).filter(q=>q.step===step)){const v=d[q.id],has=Array.isArray(v)?v.length>0:String(v??'').trim()!=='';if(!has){if(q.required&&!q.optional)errors[q.id]='required';continue;}if(q.id===54&&v!=='agree'){errors[q.id]='consent';continue;}if(q.options){const values=Array.isArray(v)?v:[v];if(values.some(x=>!q.options.some(o=>o.value===x))){errors[q.id]='choice';continue;}if(q.exclusiveNone&&values.includes('None')&&values.length>1)errors[q.id]='choice';if(q.other&&values.includes('Other')&&!String(d[q.id+'-other']??'').trim())errors[q.id+'-other']='other';}
+if(q.type==='tel'&&!(q.none&&String(v).toLowerCase()==='none')&&!normalizePhone(v))errors[q.id]='phone';if(q.type==='email'&&String(v).toLowerCase()!=='none'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))errors[q.id]='email';if(q.type==='date'&&(!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(Date.parse(v))||v>new Date().toISOString().slice(0,10)||v<'1900-01-01'))errors[q.id]='date';}return errors;}
+export function sampleData(role='member'){const d={};for(const q of questions){if(q.id===1)d[1]=role;else if(q.id===54)d[54]='agree';else if(q.id===37||q.id===28||q.id===48)d[q.id]='No';else if(q.optional)d[q.id]='';else if(q.type==='multi')d[q.id]=[q.options[0].value];else if(q.options)d[q.id]=q.options[0].value;else if(q.none)d[q.id]='none';else if(q.type==='tel')d[q.id]='09123456789';else d[q.id]=q.example||'Sample';}d[4]='09123456789';d[16]='09123456789';d[9]='Alex';d[8]='Reyes';return pruneInactive(d);}
+
+// Original editorial illustration; no third-party assets, photos, logos or fonts.
+export const communityArt = `<svg class="community-art" viewBox="0 0 600 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="art-title"><title id="art-title">Community members together on a coastal path</title><defs><pattern id="weave" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 8L8 0L16 8L8 16Z" fill="none" stroke="#a3b39a" stroke-width=".7" opacity=".5"/></pattern><clipPath id="scene"><rect width="600" height="480" rx="22"/></clipPath></defs><g clip-path="url(#scene)"><rect width="600" height="480" fill="#e9e7d9"/><circle cx="448" cy="102" r="58" fill="#edc477"/><path d="M0 225L86 145Q125 112 161 145L250 219L358 151Q389 132 424 154L600 236V480H0Z" fill="#c4d3ba"/><path d="M0 263Q90 195 171 248T345 247T600 228V480H0Z" fill="#9cb8a0"/><path d="M0 294Q170 235 310 294T600 275V480H0Z" fill="#bcd0c0"/><path d="M0 336Q180 315 300 344T600 312V480H0Z" fill="#eee2c7"/><path d="M0 480V435Q145 344 298 379T600 367V480Z" fill="#d9c6a1"/><path d="M0 458Q135 391 280 415T600 402" fill="none" stroke="#f4ebd6" stroke-width="3" stroke-dasharray="4 12"/><g opacity=".65" stroke="#759681" stroke-width="2" fill="none"><path d="M0 294Q75 280 144 294M359 288Q430 278 500 288M465 305Q528 298 600 305"/></g><g transform="translate(36 76)"><path d="M0 113Q34 71 81 72Q39 84 20 115Z" fill="#376a56"/><path d="M20 113Q11 53 40 22Q26 71 31 113Z" fill="#517e62"/><path d="M29 115Q54 43 95 36Q62 69 42 117Z" fill="#75977a"/><path d="M30 115Q20 156 13 205" stroke="#745842" stroke-width="5" fill="none"/></g><g transform="translate(516 153)"><path d="M30 153Q9 105 0 60Q40 81 38 133Q52 63 76 42Q75 104 46 153Z" fill="#376a56"/><path d="M30 153Q25 85 45 17Q64 58 46 151Z" fill="#75977a"/><path d="M34 150L39 188" stroke="#745842" stroke-width="4"/></g>
+<!-- Standing community member with a walking stick -->
+<g transform="translate(341 85)"><ellipse cx="76" cy="352" rx="83" ry="14" fill="#a99778" opacity=".3"/><path d="M48 219L32 331Q32 341 43 343L66 343L84 242L98 331Q100 341 111 343L131 343L119 218Z" fill="#2d5247"/><path d="M31 333Q19 340 16 351H65L67 338M99 337L97 351H147Q145 342 127 335" fill="#26443d"/><path d="M48 104Q72 93 105 105Q128 114 130 157L126 230Q91 240 43 230L37 152Q35 120 48 104Z" fill="#bd623d"/><path d="M45 131Q28 145 13 178L-17 195" fill="none" stroke="#ad7154" stroke-width="17" stroke-linecap="round"/><path d="M124 130Q143 155 145 195L153 216" fill="none" stroke="#ad7154" stroke-width="17" stroke-linecap="round"/><path d="M153 214Q177 204 177 226L169 350" stroke="#625844" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M151 209L160 218" stroke="#ad7154" stroke-width="12" stroke-linecap="round"/><path d="M65 84V107Q80 119 95 107V84" fill="#ad7154"/><path d="M48 43Q45 13 80 12Q117 13 117 48L110 77Q105 100 83 100Q57 97 49 73Z" fill="#b9795a"/><path d="M48 57Q38 31 53 17Q71 1 96 11Q119 19 119 52L110 47L103 31Q78 43 58 34L56 58Z" fill="#333d38"/><path d="M51 48Q40 43 43 60Q45 70 53 68M115 48Q126 43 122 62Q119 71 112 69" fill="#b9795a"/><path d="M66 57h4M96 57h4M81 60l-3 12h5M72 81Q83 88 94 80" fill="none" stroke="#563a31" stroke-width="2.6" stroke-linecap="round"/><path d="M62 110Q77 128 94 109M43 201Q83 210 125 200" fill="none" stroke="#a54d2c" stroke-width="3"/><path d="M65 120V224M105 120V224" stroke="#e49a70" stroke-width="1" opacity=".65"/></g>
+<!-- Seated community member in a wheelchair -->
+<g transform="translate(93 133)"><ellipse cx="135" cy="306" rx="115" ry="15" fill="#a99778" opacity=".35"/><circle cx="83" cy="237" r="69" fill="#e8e5d7" stroke="#2c4d43" stroke-width="9"/><circle cx="83" cy="237" r="58" fill="none" stroke="#7b9685" stroke-width="2"/><g stroke="#7b9685" stroke-width="2"><path d="M83 179V295M25 237H141M42 196L124 278M42 278L124 196"/></g><circle cx="83" cy="237" r="8" fill="#34594b"/><path d="M62 145L79 220L171 224L198 275L226 275M71 222L83 237M170 224L151 290" stroke="#2c4d43" stroke-width="9" stroke-linejoin="round" fill="none" stroke-linecap="round"/><circle cx="158" cy="294" r="14" fill="#eee6d6" stroke="#2c4d43" stroke-width="6"/><path d="M67 136L50 111L37 111" stroke="#2c4d43" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M78 180Q117 170 137 190L171 206L204 269L181 276L145 228L102 225Q84 221 78 180Z" fill="#344b63"/><path d="M178 266L170 282Q168 290 179 290H212Q223 289 218 280L199 269Z" fill="#a56b3e"/><path d="M65 91Q93 82 117 99Q131 114 130 165L122 194Q94 205 64 189L52 132Q50 106 65 91Z" fill="#e4b14d"/><path d="M114 113L137 148Q145 155 155 147L181 130" stroke="#93604a" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M69 121L81 156L118 171" stroke="#93604a" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M91 77V95Q98 103 109 94L111 74" fill="#93604a"/><path d="M68 40Q68 12 96 10Q125 9 129 40L126 63Q120 87 100 86Q77 83 70 61Z" fill="#a36b51"/><path d="M67 55Q53 25 72 10Q89 -2 111 7Q136 12 132 42Q123 39 117 29Q100 42 78 37L77 57Z" fill="#323d36"/><path d="M68 47Q57 42 61 58Q64 65 70 64" fill="#a36b51"/><path d="M87 48h3M113 48h3M100 51l-2 10h4M94 68Q103 76 111 67" stroke="#543b33" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M80 98Q97 114 111 98" stroke="#b37c30" stroke-width="3" fill="none"/><path d="M64 173Q89 183 123 174" stroke="#c18c34" stroke-width="2" fill="none"/></g>
+<path d="M0 0H600V18H0ZM0 462H600V480H0Z" fill="url(#weave)"/></g></svg>`;
+export const icon=(name,size=24)=>{const paths={arrow:'<path d="M5 12h14m-6-6 6 6-6 6"/>',back:'<path d="M19 12H5m6-6-6 6 6 6"/>',check:'<path d="m5 12 4 4L19 6"/>',person:'<circle cx="12" cy="7" r="3"/><path d="M5 21v-3a7 7 0 0 1 14 0v3"/>',people:'<circle cx="9" cy="7" r="3"/><path d="M2 20v-2a7 7 0 0 1 14 0v2M16 4a3 3 0 0 1 0 6m3 3a5 5 0 0 1 3 5v2"/>',phone:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3h.01"/>',book:'<path d="M12 5v16M3 4h4a5 5 0 0 1 5 5 5 5 0 0 1 5-5h4v15h-4a5 5 0 0 0-5 2 5 5 0 0 0-5-2H3z"/>',shield:'<path d="M12 2 3 6v6c0 5 5 9 9 10 4-1 9-5 9-10V6zM8 12l3 3 5-6"/>',settings:'<path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="currentColor"/><circle cx="15" cy="17" r="2" fill="currentColor"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',chevron:'<path d="m9 5 7 7-7 7"/>',pin:'<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',edit:'<path d="m15 5 4 4M4 20l5-1L21 7l-4-4L5 15z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/>',spark:'<path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>'};return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name]||paths.help}</svg>`;};
+
+export function faqMarkup(lang = 'ceb') {
+  const t = (ceb, en) => (lang === 'ceb' ? ceb : en);
+  return [
+    [t('Kinahanglan ba og Gmail?', 'Do I need Gmail?'), t('Dili. Optional ra ang email ug walay account sign-in nga kinahanglan.', 'No. Email is optional and no account sign-in is required.')],
+    [t('Pwede ba ko motabang sa lain?', 'Can I register for someone else?'), t('Oo. Pilia ang caregiver o representative sa pagsugod. Pwede usab i-copy ang address, contact number, ug emergency contact.', 'Yes. Choose caregiver or representative when starting. You can reuse shared phone, address, and emergency contact details.')],
+    [t('Pwede ba mopahuway?', 'Can I take a break?'), t('Oo, basta dili nimo i-close o i-reload ang tab.', 'Yes, as long as you keep this browser tab open.')],
+    [t('Miyembro na ba ko pagkahuman?', 'Am I a member when I finish?'), t('Dili. Demo ra ni ug walay ipadala nga application o tinuod nga SMS/email.', 'No. This is a demo and no real application, SMS, or email is sent.')],
+  ]
+    .map(([question, answer]) => `<details><summary>${question}</summary><p>${answer}</p></details>`)
+    .join('');
+}
+
+export function homeMarkup(lang = 'ceb', hasDraft = false) {
+  const t = (ceb, en) => (lang === 'ceb' ? ceb : en);
+  const b = (label, action, cl = 'secondary', attr = '') =>
+    `<button type="button" class="${cl}" data-action="${action}" ${attr}>${label}</button>`;
+  const arrow = icon('arrow', 20);
+  const check = icon('check', 19);
+  const faq = faqMarkup(lang);
+
+  return `
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker">Dumanjug, Cebu <span class="bullet">/</span> ${t('PWD community', 'PWD community')}</p>
+        <h1 id="heading" tabindex="-1">${t('Mag-uban ta.', 'A community')}<br><em>${t('Apil ta.', 'for everyone.')}</em></h1>
+        <p class="lead">${t('Magparehistro sa atong PWD community. Giya-giya, lakang-lakang, dili lisod sundon.', 'Join our PWD community. Calm, step-by-step membership registration built to guide you one screen at a time.')}</p>
+        <div class="hero-actions">
+          ${b((hasDraft ? t('Ipadayon ang registration', 'Resume registration') : t('Sugdi ang registration', 'Start registration')) + arrow, 'start', 'primary')}
+          ${b(icon('book', 21) + t('Sulayi una', 'Try it first'), 'walk', 'secondary')}
+        </div>
+        <p class="hero-foot">
+          ${icon('check', 18)} ${t('Dili kinahanglan og Gmail account.', 'No Gmail account needed.')}
+          <span class="bullet">·</span>
+          ${t('Pwede sa cellphone.', 'Works on mobile.')}
+          <span class="bullet">·</span>
+          ${t('Andam sa SMS ug email updates.', 'SMS & email update ready.')}
+        </p>
+        ${hasDraft ? `<div class="resume-note">${icon('clock', 20)}<span>${t('Naa kay wala pa nahuman nga demo sa tab nga ni.', 'Your unfinished demo is available in this tab.')}</span></div>` : ''}
+      </div>
+      <div class="art-wrap">
+        ${communityArt}
+        <div class="art-caption">
+          <span class="art-mark">${icon('people', 26)}</span>
+          <div>
+            <b>${t('Para sa matag usa.', 'A place for each of us.')}</b>
+            <small>${t('Dumanjug Federation of Persons with Disabilities', 'Dumanjug Federation of Persons with Disabilities')}</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how">
+      <div class="section-heading">
+        <h2>${t('Unsaon pagparehistro?', 'How it works')}</h2>
+        ${b(t('Tan-awa ang giya', 'See the walkthrough'), 'walk', 'text-button')}
+      </div>
+      <div class="how-grid">
+        ${[
+          ['person', t('Pilia ug tubaga isa-isa', 'Calm step-by-step pacing'), t('Dili ka ma-overwhelm: 1 hangtod 2 ka pangutana matag screen, o pwede tan-awon ang tibuok section.', 'Never a wall of inputs: 1 to 2 focused questions per screen, or switch to whole-section view anytime.')],
+          ['book', t('Mas gamay ang pag-type', 'Less repetitive typing'), t('Naay search sa 37 ka barangay ug dali nga copy kung parehas ang numero o address.', 'Searchable 37-barangay list plus one-tap reuse for shared family phone numbers and addresses.')],
+          ['check', t('I-check ug kumpirmaha', 'Review, confirm & track'), t('Pwede usbon bisan unsang section una humanon. Andam sa SMS/email confirmation kung live na.', 'Edit any section before finishing, with privacy-safe SMS and email confirmation ready for production.')],
+        ].map(([ic, heading, description], i) => `
+          <article>
+            <span class="step-icon">${icon(ic, 24)}</span>
+            <div>
+              <span class="number">${t('Lakang', 'Step')} ${i + 1}</span>
+              <h3>${heading}</h3>
+              <p>${description}</p>
+            </div>
+          </article>`).join('')}
+      </div>
+    </section>
+
+    <section class="support-grid">
+      <div class="support-feature">
+        ${icon('help', 34)}
+        <h2>${t('Kinahanglan kag tabang?', 'Need a hand?')}</h2>
+        <p>${t('Pwede ka mag-practice gamit ang sample answers nga dili makaguba sa imong tinuod nga draft.', 'Try the full registration with fictional sample answers first—kept separate from your main draft.')}</p>
+        ${b(t('Mag-practice', 'Practice registration') + arrow, 'practice', 'primary')}
+      </div>
+      <div class="faq">
+        <h2>${t('Kasagarang pangutana', 'Common questions')}</h2>
+        ${faq}
+      </div>
+    </section>
+  `;
+}
+
+export function initialHomeMarkup(lang = 'ceb') {
+  const t = (ceb, en) => (lang === 'ceb' ? ceb : en);
+  const b = (label, action, cl = 'secondary', attr = '') =>
+    `<button type="button" class="${cl}" data-action="${action}" ${attr}>${label}</button>`;
+  const check = icon('check', 19);
+
+  return `
+    <a class="skip" href="#main">${t('Adto sa content', 'Skip to main content')}</a>
+    <header>
+      <div class="header-inner">
+        ${b(`<span class="mark">${icon('spark', 26)}</span><span><b>Dumanjug PWD</b><small>Federation / Membership</small></span>`, 'home', 'brand')}
+        <div class="header-controls">
+          <div class="language" aria-label="Language">
+            ${b('Bisaya', 'ceb', 'lang', `aria-pressed="${lang === 'ceb'}" lang="ceb"`)}
+            ${b('English', 'en', 'lang', `aria-pressed="${lang === 'en'}" lang="en"`)}
+          </div>
+          ${b(icon('settings', 19) + t('Display', 'Display'), 'settings', 'tool')}
+          ${b(icon('help', 19) + t('Tabang', 'Help'), 'help', 'tool')}
+        </div>
+      </div>
+    </header>
+    <div class="demo-strip">
+      <div><span class="demo-chip">DEMO</span><span>${t('Sample ra ni. Ayaw gamita ang tinuod nga impormasyon.', 'Use fictional information only. No data is submitted.')}</span></div>
+    </div>
+    <main id="main" tabindex="-1">${homeMarkup(lang)}</main>
+    <footer>
+      <div><b>Dumanjug PWD</b><span>${t('Prototype ra ni, dili opisyal nga serbisyo.', 'Prototype, not an official service.')}</span></div>
+      ${b(t('Clear demo', 'Clear demo'), 'clear', 'text-button')}
+    </footer>
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+    <div id="toast" role="status" aria-live="polite" class="toast">
+      <span class="toast-icon" aria-hidden="true">${check}</span>
+      <span class="toast-message"></span>
+    </div>
+  `;
+}
+
+const REP_TO_EMERG_REL = {
+  Parent: 'Parent',
+  Spouse: 'Spouse',
+  Child: 'Child',
+  Sibling: 'Sibling',
+  Grandparent: 'Grandparent',
+  'Other Relative': 'Relative',
+  'Caregiver/Caretaker': 'Caregiver',
+  'Legal Guardian': 'Guardian',
+};
+
+// Progressive step-by-step micro-groups: keeps each screen calm and focused instead of blowing out a long form wall.
+// Conditional parent/child pairs remain together so follow-ups reveal smoothly without shifting focus.
+const MICRO_GROUPS = {
+  representative: [[2, 3], [4, 5, 6], [7]],
+  profile: [[8, 9, 10, 11], [12, 13], [14, 15]],
+  contact: [[16, 17], [18]],
+  address: [[19, 20]],
+  disability: [[21, 22], [23], [24]],
+  daily: [[25], [26]],
+  education: [[27], [28, 29]],
+  employment: [[30, 31, 32], [33]],
+  livelihood: [[34], [35], [36]],
+  health: [[37, 38], [39], [40, 41]],
+  support: [[42]],
+  emergency: [[43, 44], [45, 46], [47]],
+  community: [[48, 49], [50, 51], [52], [53]],
+};
+
+const MAX_LENGTHS = { text: 160, textarea: 600, email: 254, tel: 24, other: 200 };
+const CTRL_RE = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g;
+
+function cleanInputValue(val, type = 'text') {
+  let s = String(val ?? '').replace(CTRL_RE, '');
+  const limit = MAX_LENGTHS[type] || 200;
+  if (s.length > limit) s = s.slice(0, limit);
+  return s;
+}
+
+function maskContact(val, channel) {
+  const s = String(val || '').trim();
+  if (!s) return '';
+  if (channel === 'email' && s.includes('@')) {
+    const [u, d] = s.split('@');
+    return `${u.slice(0, 2)}***@${d}`;
+  }
+  return s.length >= 6 ? `${s.slice(0, 4)}****${s.slice(-3)}` : '***';
+}
+
+function summarizeNotificationPreview(d, lang, ref) {
+  const isRep = ['caregiver', 'relative'].includes(d[1]);
+  const memberPhone = normalizePhone(d[16]);
+  const repPhone = isRep ? normalizePhone(d[4]) : '';
+  const sms = memberPhone || repPhone || '';
+  const email = (d[18] && String(d[18]).toLowerCase() !== 'none' ? String(d[18]).trim() : '') ||
+    (isRep && d[6] && String(d[6]).toLowerCase() !== 'none' ? String(d[6]).trim() : '');
+  const firstName = String(d[9] || (lang === 'ceb' ? 'Miyembro' : 'Applicant')).trim();
+  const channels = [];
+  if (sms) channels.push({ kind: 'sms', masked: maskContact('+63' + sms.slice(1), 'sms') });
+  if (email) channels.push({ kind: 'email', masked: maskContact(email, 'email') });
+  const sampleSms = lang === 'ceb'
+    ? `Dumanjug PWD: Maayong adlaw ${firstName}! Nadawat ang imong membership application (Ref: ${ref}). I-review pa kini sa federation. Tipigi ni nga reference number.`
+    : `Dumanjug PWD: Hello ${firstName}, we received your membership application (Ref: ${ref}). It is now queued for review. Please keep this reference number.`;
+  return { channels, sampleSms };
+}
+
+export function mount(root) {
+  let lang = 'ceb';
+  let view = 'home';
+  let step = 'role';
+  let subStep = 0;
+  let guided = true;
+  let mode = 'demo';
+  let data = {};
+  let drafts = {
+    demo: { data: {}, step: 'role', subStep: 0 },
+    practice: { data: {}, step: 'role', subStep: 0 },
+  };
+  let errors = {};
+  let large = false;
+  let contrast = false;
+  let dialog = '';
+  let walk = 0;
+  let editing = false;
+  let reference = '';
+  let lastNotificationPreview = null;
+  let toast = '';
+  let timer;
+  let completed = false;
+  let quietMotion = false;
+  let progressValue = 0;
+  let transitionDirection = 'forward';
+  let reviewExpanded = true;
+  let barangayQuery = '';
+  let returnFocus = null;
+
+  const t = (ceb, en) => (lang === 'ceb' ? ceb : en);
+  const e = escapeHTML;
+  const txt = (q) => q[lang];
+  const title = (s) => sectionInfo[s][lang === 'ceb' ? 1 : 0];
+  const intro = (s) => sectionInfo[s][lang === 'ceb' ? 3 : 2];
+  const b = (label, a, cl = 'secondary', attr = '') =>
+    `<button type="button" class="${cl}" data-action="${a}" ${attr}>${label}</button>`;
+  const arrow = icon('arrow', 20);
+  const check = icon('check', 19);
+
+  const sections = () => stepsFor(data);
+  const fields = (s) => activeQuestions(data).filter((q) => q.step === s);
+
+  function subGroupsFor(s) {
+    const fs = fields(s);
+    if (!guided || !MICRO_GROUPS[s] || fs.length <= 1) return [fs];
+    const byId = new Map(fs.map((q) => [q.id, q]));
+    const groups = [];
+    for (const ids of MICRO_GROUPS[s]) {
+      const grp = ids.map((id) => byId.get(id)).filter(Boolean);
+      if (grp.length) groups.push(grp);
+    }
+    return groups.length ? groups : [fs];
+  }
+
+  function visibleFields() {
+    const groups = subGroupsFor(step);
+    const idx = Math.min(subStep, groups.length - 1);
+    return groups[idx] || [];
+  }
+
+  function errorsForVisible() {
+    const allErrs = errorsFor(step, data);
+    if (!guided || step === 'review' || step === 'consent') return allErrs;
+    const ids = new Set(visibleFields().map((q) => String(q.id)));
+    const scoped = {};
+    for (const [k, v] of Object.entries(allErrs)) {
+      const base = k.endsWith('-other') ? k.slice(0, -6) : k;
+      if (ids.has(base)) scoped[k] = v;
+    }
+    return scoped;
+  }
+
+  const complete = (s) =>
+    s !== 'review' && fields(s).length > 0 && Object.keys(errorsFor(s, data)).length === 0;
+  const groupComplete = (grp) => {
+    const errs = errorsFor(step, data);
+    return grp.every((q) => !errs[q.id] && !errs[q.id + '-other']);
+  };
+  const requiredQuestions = () =>
+    activeQuestions(data).filter((q) => q.required && !q.optional);
+  const answered = () =>
+    requiredQuestions().filter((q) => {
+      const errs = errorsFor(q.step, data);
+      return !errs[q.id] && !errs[q.id + '-other'];
+    }).length;
+  const hasDraft = (m) => Object.keys(drafts[m].data).length > 0;
+  const isRep = () => ['caregiver', 'relative'].includes(data[1]);
+
+  function announce(message) {
+    toast = message;
+    const el = root.querySelector('#toast');
+    if (el) {
+      el.querySelector('.toast-message').textContent = message;
+      el.classList.remove('show');
+      requestAnimationFrame(() => {
+        if (el.isConnected) el.classList.add('show');
+      });
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      toast = '';
+      root.querySelector('#toast')?.classList.remove('show');
+    }, 3400);
+  }
+
+  function save() {
+    if (view === 'apply') drafts[mode] = { data, step, subStep };
+  }
+
+  function start(m) {
+    save();
+    clearTimeout(timer);
+    toast = '';
+    progressValue = 0;
+    transitionDirection = 'forward';
+    barangayQuery = '';
+    mode = m;
+    ({ data, step, subStep = 0 } = drafts[m]);
+    view = 'apply';
+    errors = {};
+    editing = false;
+    completed = false;
+    render(true);
+  }
+
+  function move(s, nextSub = 0, explicitDir = null) {
+    const ss = sections();
+    if (explicitDir) {
+      transitionDirection = explicitDir;
+    } else if (s === step) {
+      transitionDirection = nextSub < subStep ? 'back' : 'forward';
+    } else {
+      transitionDirection = ss.indexOf(s) < ss.indexOf(step) ? 'back' : 'forward';
+    }
+    step = s;
+    const maxSub = Math.max(subGroupsFor(s).length - 1, 0);
+    subStep = Math.max(0, Math.min(nextSub, maxSub));
+    errors = {};
+    barangayQuery = '';
+    save();
+    render(true);
+  }
+
+  function home() {
+    return homeMarkup(lang, hasDraft('demo'));
+  }
+
+  function walkthroughPreview(idx) {
+    if (idx === 0) {
+      return `
+        <div class="walk-preview" aria-hidden="true">
+          <div class="mini-progress"><span class="on"></span><span></span><span></span></div>
+          <h3>${t('Kinsa ang nag-answer?', 'Who is filling this out?')}</h3>
+          <div class="mini-choice selected">${check}<span>${t('PWD member', 'PWD member')}</span></div>
+          <div class="mini-choice"><span>${t('Caregiver / paryente', 'Caregiver / relative')}</span></div>
+          <div class="mini-next"><span>${t('Padayon', 'Continue')}</span>${arrow}</div>
+        </div>
+      `;
+    }
+    if (idx === 1) {
+      return `
+        <div class="walk-preview" aria-hidden="true">
+          <div class="mini-progress"><span class="on"></span><span class="on"></span><span></span></div>
+          <h3>${t('Bahin 1 sa 2 · Contact', 'Part 1 of 2 · Contact')}</h3>
+          <small>${t('Pananglitan', 'Example')}: 0912 345 6789</small>
+          <div class="mini-input">0912 345 6789</div>
+          <small>${t('Pwede gamiton ang shared number sa pamilya.', 'Shared family numbers are welcome.')}</small>
+        </div>
+      `;
+    }
+    return `
+      <div class="walk-preview" aria-hidden="true">
+        <div class="mini-progress"><span class="on"></span><span class="on"></span><span class="on"></span></div>
+        <h3>${t('Tan-awa imong mga tubag', 'Review your answers')}</h3>
+        <div class="mini-review"><div><small>${t('Pangalan', 'Name')}</small><b>Alex Reyes</b></div>${icon('edit', 18)}</div>
+        <div class="mini-review"><div><small>Barangay</small><b>Tangil</b></div>${icon('edit', 18)}</div>
+        <div class="mini-next"><span>${t('Kumpirmaha', 'Confirm')}</span>${check}</div>
+      </div>
+    `;
+  }
+
+  function walkthrough() {
+    const cards = [
+      [t('Pilia kung kinsa ang nag-register', 'Choose who is applying'), t('Pwede para sa imong kaugalingon o para sa usa ka PWD member. Ang mga pangutana mag-adjust sa imong tubag.', 'Apply for yourself or help a PWD member. Only relevant questions are shown.')],
+      [t('Lakang-lakang, dili makalipong', 'Step-by-step, never overwhelming'), t('Gipahimutang ang mga pangutana sa ginagmay nga bahin aron sayon basahon. Pwede pud mobalhin sa tibuok section bisan kanus-a.', 'Sections are paced into calm micro-steps so nothing feels overwhelming, with a one-tap switch to view the whole section.')],
+      [t('I-check ug usba una humanon', 'Review and edit before finishing'), t('Makita nimo ang tanan nimong tubag sa usa ka lugar ug pwede nimo usbon bisan unsang section.', 'Check every section in one collapsible view and jump back to edit anything before confirming.')],
+    ];
+    const [h, p] = cards[walk];
+    return `
+      <section class="walk-page">
+        <div class="walk-top">
+          ${b(icon('back', 20) + t('Balik', 'Back'), 'home', 'text-button')}
+          <span>${walk + 1} / 3</span>
+        </div>
+        <div class="walk-layout">
+          <div class="walk-visual">
+            ${walkthroughPreview(walk)}
+            <div class="walk-dots">
+              ${cards
+                .map((_, i) =>
+                  b(
+                    i + 1,
+                    'walk:' + i,
+                    'dot',
+                    `aria-current="${i === walk ? 'step' : 'false'}" aria-label="${t('Giya', 'Guide')} ${i + 1}"`
+                  )
+                )
+                .join('')}
+            </div>
+          </div>
+          <div class="walk-copy">
+            <h1 id="heading" tabindex="-1">${h}</h1>
+            <p class="lead">${p}</p>
+            <div class="hero-actions">
+              ${b(walk === 2 ? t('Sugdi ang practice', 'Start practice') + arrow : t('Sunod', 'Next') + arrow, walk === 2 ? 'practice' : 'walk:' + (walk + 1), 'primary')}
+              ${b(t('Laktawi ang giya', 'Skip walkthrough'), 'practice', 'text-button')}
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  const errText = (k) =>
+    ({
+      required: t('Palihog tubaga ni.', 'Please answer this question.'),
+      phone: t('I-check ang numero: 11 ka digits nga magsugod sa 09, o +63.', 'Enter 11 digits starting with 09, or use +63.'),
+      email: t('I-check ang email address, o pasagdi nga blangko.', 'Check the email address, or leave it blank.'),
+      date: t('Pilia ang sakto nga petsa sa pagkatawo.', 'Enter a valid date of birth, not in the future.'),
+      other: t('Isulat kung unsa ang uban pa.', 'Please specify your other answer.'),
+      choice: t('Pilia ang angay nga tubag.', 'Choose a valid answer.'),
+      consent: t('Kinahanglan mouyon ka aron mahuman. Pwede ra ka mohunong.', 'To finish, you must agree. You can stop without agreeing.'),
+    })[k];
+
+  function errorHtml(k) {
+    return `<p id="err-${k}" class="inline-error" ${errors[k] ? '' : 'hidden'}>${errors[k] ? e(errText(errors[k])) : ''}</p>`;
+  }
+
+  function declaration() {
+    return `
+      <div class="declaration">
+        <h2>${t('Basaha una', 'Please read first')}</h2>
+        <p>${t('Gipamatud-an nako nga tinuod, kompleto ug sakto ang tanan nakong gihatag nga impormasyon.', 'I certify that all information I have provided is true, complete, and accurate.')}</p>
+        <p>${t('Gitugotan nako ang Dumanjug Federation of Persons with Disabilities ug ang Municipal Government of Dumanjug sa pagkolekta, pagproseso, pagtipig ug paggamit sa akong personal nga impormasyon para sa membership registration, pagplano, pagpatuman sa mga programa ug serbisyo, ug uban pang lehitimong katuyoan subay sa Data Privacy Act of 2012.', 'I authorize the Dumanjug Federation of Persons with Disabilities and the Municipal Government of Dumanjug to collect, process, store, and use my personal information for membership registration, planning, implementation of programs and services, and other legitimate purposes in accordance with the Data Privacy Act of 2012.')}</p>
+        <p>${t('Nasabtan nako nga ang pagpasa sa application dili garantiya nga maaprubahan ang akong membership.', 'I understand that submission of this application does not automatically guarantee approval of my membership.')}</p>
+        <p class="demo-warning">${t('Sa demo ra ni. Ang imong pagpili dili opisyal nga consent ug walay data nga ipadala.', 'Demo only. Your choice is not actual consent and no data is sent.')}</p>
+      </div>
+    `;
+  }
+
+  function reuseBannerForField(q, v) {
+    if (q.id === 16 && isRep() && data[4] && data[4] !== 'none' && !String(v || '').trim()) {
+      return `
+        <div class="reuse-answer">
+          ${b(icon('copy', 18) + t('Gamita ang numero sa representative', 'Use representative’s mobile number'), 'reuse-rep-phone', 'secondary')}
+          <small>${t('Shared family numbers pwede ra; mahimo gihapon usbon.', 'Shared family numbers are allowed; you can edit anytime.')}</small>
+        </div>
+      `;
+    }
+    if (q.id === 19 && isRep() && String(data[7] || '').trim() && !String(v || '').trim()) {
+      return `
+        <div class="reuse-answer">
+          ${b(icon('copy', 18) + t('Parehas sa address sa representative', 'Same as representative’s address'), 'reuse-rep-address', 'secondary')}
+          <small>${t('I-copy ang address ug pwede pa usbon.', 'Copies the address so you can edit if needed.')}</small>
+        </div>
+      `;
+    }
+    if (q.id === 47 && String(data[19] || '').trim() && !String(v || '').trim()) {
+      return `
+        <div class="reuse-answer">
+          ${b(icon('copy', 18) + t('Parehas sa address sa PWD member', 'Same as PWD member’s address'), 'reuse-member-address', 'secondary')}
+          <small>${t('I-copy ang address sa balay para dili na mag-type pag-usab.', 'Copies the member’s home address to save typing.')}</small>
+        </div>
+      `;
+    }
+    if (q.id === 52 && Array.isArray(data[39]) && data[39].length && !(Array.isArray(v) && v.length)) {
+      return `
+        <div class="reuse-answer">
+          ${b(icon('copy', 18) + t('Gamita ang akong mga gipili sa Health & support', 'Reuse my Health & support interests'), 'reuse-interests', 'secondary')}
+          <small>${t('Pwede gihapon nimo usbon ang mga gipili.', 'You can change the selections after copying.')}</small>
+        </div>
+      `;
+    }
+    return '';
+  }
+
+  function stepReuseBanner() {
+    if (
+      step === 'emergency' &&
+      subStep === 0 &&
+      isRep() &&
+      String(data[2] || '').trim() &&
+      !String(data[43] || '').trim() &&
+      !String(data[45] || '').trim() &&
+      !String(data[47] || '').trim()
+    ) {
+      return `
+        <div class="reuse-answer">
+          ${b(icon('copy', 18) + t('Gamita ang impormasyon sa representative isip emergency contact', 'Use representative details as emergency contact'), 'reuse-rep-emergency', 'secondary')}
+          <small>${t('I-copy ang pangalan, relasyon, numero ug address. Pwede ra usbon.', 'Copies name, relationship, phone, and address. All fields stay editable.')}</small>
+        </div>
+      `;
+    }
+    return '';
+  }
+
+  function field(q) {
+    const k = q.id;
+    const v = data[k] ?? '';
+    const isNone = q.none && v === 'none';
+    const optional = !q.required || q.optional;
+    const desc = `hint-${k} err-${k}`;
+    const a = `name="${k}" id="q-${k}" aria-describedby="${desc}" ${errors[k] ? 'aria-invalid="true"' : ''}`;
+    let control = '';
+    const selected = (o) => (Array.isArray(v) ? v.includes(o.value) : v === o.value);
+    const selectedCount = Array.isArray(v) ? v.length : 0;
+    const roleIcons = ['person', 'heart', 'people'];
+
+    if (q.type === 'radio' || q.type === 'multi') {
+      control = `
+        <div class="options ${q.type === 'multi' ? 'multi-options' : ''} ${q.id === 1 ? 'role-options' : ''}">
+          ${q.options
+            .map(
+              (o, i) => `
+                <label class="pick ${selected(o) ? 'is-selected' : ''}">
+                  <input type="${q.type === 'multi' ? 'checkbox' : 'radio'}" name="${k}" id="q-${k}-${i}" value="${e(o.value)}" ${selected(o) ? 'checked' : ''} aria-describedby="${desc}" ${errors[k] ? 'aria-invalid="true"' : ''}>
+                  <span>
+                    ${q.id === 1 ? `<span class="role-medallion" aria-hidden="true">${icon(roleIcons[i] === 'heart' ? 'shield' : roleIcons[i], 19)}</span><br>` : ''}
+                    ${e(o[lang])}
+                    ${q.id === 1 ? `<small>${[t('Ako ang PWD member.', 'I am the PWD member.'), t('Nag-atiman ko sa PWD.', 'I care for the PWD member.'), t('Nag-register ko para sa akong kapamilya.', 'I’m helping a family member.')][i]}</small>` : ''}
+                  </span>
+                </label>`
+            )
+            .join('')}
+        </div>
+      `;
+    } else if (q.type === 'select' && q.id === 20) {
+      const term = barangayQuery.trim().toLowerCase();
+      const filtered = q.options.filter(
+        (o) => !term || o.value.toLowerCase().includes(term) || o[lang].toLowerCase().includes(term) || o.value === v
+      );
+      control = `
+        <div class="select-filter-wrap">
+          <label class="sr" for="filter-20">${t('Pangitaa ang barangay', 'Filter barangay list')}</label>
+          <div class="select-filter-box">
+            <span class="select-filter-icon" aria-hidden="true">${icon('search', 18)}</span>
+            <input id="filter-20" class="select-filter-input" type="search" data-filter="20" value="${e(barangayQuery)}" maxlength="60" placeholder="${t('Pangitaa ang barangay (pananglitan: Tangil)…', 'Search barangay (e.g. Tangil)…')}" autocomplete="off" spellcheck="false">
+          </div>
+          <span class="select-filter-status" id="filter-status-20" role="status" aria-live="polite">${term ? `${filtered.length} ${t('ka barangay ang nakita', 'matching barangays')}` : `${q.options.length} ${t('ka barangay sa Dumanjug', 'barangays in Dumanjug')}`}</span>
+          <select ${a}>
+            <option value="">${t('Pagpili…', 'Choose an option…')}</option>
+            ${filtered.map((o) => `<option value="${e(o.value)}" ${selected(o) ? 'selected' : ''}>${e(o[lang])}</option>`).join('')}
+          </select>
+        </div>
+      `;
+    } else if (q.type === 'select') {
+      control = `
+        <select ${a}>
+          <option value="">${t('Pagpili…', 'Choose an option…')}</option>
+          ${q.options.map((o) => `<option value="${e(o.value)}" ${selected(o) ? 'selected' : ''}>${e(o[lang])}</option>`).join('')}
+        </select>
+      `;
+    } else if (q.type === 'textarea') {
+      control = `<textarea ${a} rows="3" maxlength="${MAX_LENGTHS.textarea}" autocomplete="off" ${isNone ? 'disabled' : ''}>${isNone ? '' : e(v)}</textarea>`;
+    } else {
+      const maxLen = MAX_LENGTHS[q.type] || MAX_LENGTHS.text;
+      control = `<input ${a} type="${q.type}" value="${isNone ? '' : e(v)}" maxlength="${maxLen}" autocomplete="off" ${q.type === 'tel' ? 'inputmode="tel"' : q.type === 'email' ? 'spellcheck="false"' : ''} ${q.type === 'date' ? `min="1900-01-01" max="${new Date().toISOString().slice(0, 10)}"` : ''} ${isNone ? 'disabled' : ''}>`;
+    }
+
+    const label = `${e(txt(q))} ${optional ? `<small class="optional">(${t('Optional', 'Optional')})</small>` : `<span class="required" aria-label="${t('Kinahanglan tubagon', 'Required')}">*</span>`}`;
+    const countBadge =
+      q.type === 'multi'
+        ? `<span class="selection-badge" data-count-for="${k}" aria-live="polite">${selectedCount} ${t('napili', 'selected')}</span>`
+        : '';
+
+    const hintText = q.hint
+      ? e(q.hint[lang === 'ceb' ? 1 : 0])
+      : q.type === 'multi'
+      ? q.other && !q.exclusiveNone
+        ? t('Pilia ang tanan nga angay. Kung wala, pilia ang Uban pa ug isulat nga wala.', 'Select all that apply. If none apply, choose Other and write none.')
+        : t('Pilia ang tanan nga angay.', 'Select all that apply.')
+      : q.example
+      ? `${t('Pananglitan', 'Example')}: ${e(q.example)}`
+      : '';
+
+    return `
+      <fieldset class="field ${q.type === 'multi' || q.type === 'textarea' || q.id === 1 || q.id === 54 ? 'wide' : ''} ${errors[k] ? 'invalid' : ''}" data-field="${k}">
+        ${q.type === 'radio' || q.type === 'multi'
+          ? `<div class="field-head-row"><legend>${label}</legend>${countBadge}</div>`
+          : `<legend class="sr">${label}</legend><label class="field-label" for="q-${k}">${label}</label>`}
+        <p class="field-hint" id="hint-${k}">${hintText}</p>
+        ${reuseBannerForField(q, v)}
+        ${control}
+        ${q.none && !optional ? `<label class="none-option"><input type="checkbox" data-none="${k}" ${isNone ? 'checked' : ''}> ${q.type === 'tel' ? t('Walay numero nga magamit', 'No number available') : t('Dili applicable / wala', 'Not applicable / none')}</label>` : ''}
+        ${q.other && (Array.isArray(v) ? v.includes('Other') : v === 'Other')
+          ? `<div class="other-box"><label for="q-${k}-other">${t('Isulat ang uban pa', 'Please specify')}</label><input id="q-${k}-other" name="${k}-other" maxlength="${MAX_LENGTHS.other}" value="${e(data[k + '-other'] ?? '')}" aria-describedby="err-${k}-other" autocomplete="off">${errorHtml(k + '-other')}</div>`
+          : ''}
+        ${errorHtml(k)}
+      </fieldset>
+    `;
+  }
+
+  function valueFor(q) {
+    const v = data[q.id];
+    if (!v || v.length === 0) return t('Walay tubag', 'Not provided');
+    if (v === 'none') return t('Wala / dili applicable', 'None / not applicable');
+    const label = (x) => q.options?.find((o) => o.value === x)?.[lang] ?? x;
+    return (Array.isArray(v) ? v : [v])
+      .map((x) => (x === 'Other' ? `${label(x)}: ${data[q.id + '-other'] ?? ''}` : label(x)))
+      .join(', ');
+  }
+
+  function review() {
+    const reviewSections = sections().filter((s) => !['review', 'consent'].includes(s));
+    return `
+      <div class="review-toolbar">
+        <span>${reviewSections.length} ${t('ka section ang pwede i-check', 'sections ready to check')}</span>
+        ${b(reviewExpanded ? t('I-collapse tanan', 'Collapse all') : t('I-expand tanan', 'Expand all'), 'toggle-review-all', 'text-button')}
+      </div>
+      <div class="review-list">
+        ${reviewSections
+          .map(
+            (s) => `
+              <details class="review-section" ${reviewExpanded ? 'open' : ''}>
+                <summary>
+                  <span class="review-head-inline">
+                    <h2>${title(s)}</h2>
+                  </span>
+                </summary>
+                <div class="review-body">
+                  <div class="review-edit-row">
+                    ${b(icon('edit', 17) + t('Usba', 'Edit'), 'edit:' + s, 'text-button', `aria-label="${t('Usba', 'Edit')} ${title(s)}"`)}
+                  </div>
+                  <dl>
+                    ${fields(s).map((q) => `<div><dt>${e(txt(q))}</dt><dd>${e(valueFor(q))}</dd></div>`).join('')}
+                  </dl>
+                </div>
+              </details>`
+          )
+          .join('')}
+      </div>
+    `;
+  }
+
+  function application() {
+    const ss = sections();
+    const i = ss.indexOf(step);
+    const n = requiredQuestions().length;
+    const a = answered();
+    const groups = subGroupsFor(step);
+    const hasMicroSteps = guided && groups.length > 1 && !['review', 'consent'].includes(step);
+    const activeGroup = visibleFields();
+    const isLastSub = subStep >= groups.length - 1;
+    const canTogglePacing = Boolean(MICRO_GROUPS[step] && MICRO_GROUPS[step].length > 1);
+
+    const submitLabel =
+      step === 'consent'
+        ? t('Kumpirmaha ang demo', 'Confirm demo')
+        : step === 'review'
+        ? t('Basaha ang deklarasyon', 'Read declaration')
+        : hasMicroSteps && !isLastSub
+        ? t('Sunod nga pangutana', 'Next question')
+        : editing
+        ? t('Balik sa review', 'Return to review')
+        : t('Padayon', 'Continue');
+
+    const upNextText =
+      hasMicroSteps && !isLastSub
+        ? `${t('Sunod sa section', 'Next in this section')}: ${t('Bahin', 'Part')} ${subStep + 2} ${t('sa', 'of')} ${groups.length}`
+        : step !== 'consent' && step !== 'review' && !editing && ss[i + 1]
+        ? `${t('Sunod', 'Up next')}: ${title(ss[i + 1])}`
+        : '';
+
+    return `
+      <div class="application-shell">
+        <div class="app-top">
+          <div class="app-breadcrumb">
+            ${b(icon('back', 20) + t('Home', 'Home'), 'pause', 'text-button')}
+            <span>/</span>
+            <strong>${mode === 'practice' ? t('Practice registration', 'Practice registration') : t('Membership demo', 'Membership demo')}</strong>
+          </div>
+          ${b(icon('clock', 20) + t('Pahuway sa', 'Take a break'), 'pause', 'text-button')}
+        </div>
+
+        <div class="progress-card">
+          <div class="progress-top">
+            <div>
+              <span class="step-label">${t('Lakang', 'Step')} ${i + 1} ${t('sa', 'of')} ${ss.length}</span>
+              <strong>${title(step)}</strong>
+            </div>
+            <div class="count"><b>${a}/${n}</b> ${t('required nga natubag', 'required answered')}</div>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="${t('Required nga mga pangutana nga natubag', 'Required questions answered')}" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${a}">
+            <div class="progress-fill" style="transform:scaleX(${a / Math.max(n, 1)})"></div>
+          </div>
+          <div class="step-strip" role="navigation" aria-label="${t('Mga lakang sa registration', 'Registration steps')}">
+            ${ss
+              .map(
+                (s, idx) =>
+                  `<button type="button" class="step-pill ${complete(s) ? 'is-done' : ''}" data-action="jump:${s}" title="${idx + 1}. ${e(title(s))}" aria-label="${idx + 1}. ${e(title(s))}" ${step === s ? 'aria-current="step"' : ''}></button>`
+              )
+              .join('')}
+          </div>
+          <div class="progress-bottom">
+            <span>${t('Ang mga tubag magpabilin samtang abli ni nga tab.', 'Answers stay in this tab while it’s open.')}</span>
+            ${b(t('Tanang section', 'All sections') + ' ' + icon('chevron', 18), 'sections', 'text-button')}
+          </div>
+        </div>
+
+        <section class="form-sheet">
+          <div class="sheet-heading">
+            <div>
+              <h1 id="heading" tabindex="-1">${title(step)}</h1>
+              <p>${intro(step)}</p>
+            </div>
+            <div class="sheet-controls">
+              ${canTogglePacing
+                ? `<div class="pacing-toggle" role="group" aria-label="${t('Layout sa pangutana', 'Question pacing')}">
+                    ${b(t('Isa-isa', 'Guided'), 'pacing:guided', 'mode-btn', `aria-pressed="${guided}"`)}
+                    ${b(t('Tibuok section', 'Whole section'), 'pacing:all', 'mode-btn', `aria-pressed="${!guided}"`)}
+                   </div>`
+                : ''}
+              ${b(icon('help', 20) + t('Tabang', 'Help'), 'help', 'secondary')}
+            </div>
+          </div>
+
+          ${hasMicroSteps
+            ? `<div class="micro-bar" aria-label="${t('Mga bahin sa section', 'Section parts')}">
+                <div class="micro-meta">
+                  <span class="micro-pill-label">${t('Bahin', 'Part')} ${subStep + 1} ${t('sa', 'of')} ${groups.length}</span>
+                  <span>${t('Dili dungan-dungan: tubaga una ni nga bahin.', 'Focused step: answer just this part first.')}</span>
+                </div>
+                <div class="micro-dots">
+                  ${groups
+                    .map(
+                      (grp, idx) =>
+                        `<button type="button" class="micro-dot ${groupComplete(grp) ? 'is-done' : ''}" data-action="sub:${idx}" aria-current="${idx === subStep ? 'step' : 'false'}" aria-label="${t('Bahin', 'Part')} ${idx + 1}">${groupComplete(grp) && idx !== subStep ? check : idx + 1}</button>`
+                    )
+                    .join('')}
+                </div>
+               </div>`
+            : ''}
+
+          ${mode === 'practice'
+            ? `<div class="practice-bar"><span>${icon('book', 22)} ${t('Practice ra ni. Walay tinuod nga data.', 'Practice mode. No real data.')}</span><div>${b(t('Sample sa section', 'Fill this section'), 'sample', 'secondary')}${b(t('Sample sa tanan', 'Fill all samples'), 'sample-all', 'text-button')}</div></div>`
+            : ''}
+
+          <form novalidate>
+            <div id="error-summary" class="error-summary" role="alert" tabindex="-1" ${Object.keys(errors).length ? '' : 'hidden'}>
+              ${t('Naay tubag nga kinahanglan i-check.', 'Check the highlighted answers below.')}
+            </div>
+            ${step === 'review'
+              ? review()
+              : `${step === 'consent' ? declaration() : ''}${stepReuseBanner()}<div class="field-grid ${activeGroup.length === 1 ? 'is-guided-single' : ''}">${activeGroup.map(field).join('')}</div>`}
+
+            <div class="form-actions">
+              <div>${b(icon('back', 20) + t('Balik', 'Back'), 'back', 'secondary')}</div>
+              <span class="action-hint">${t('Kinahanglan tubagon ang may *', '* Required questions')}</span>
+              <button class="primary next" type="submit">
+                ${submitLabel}
+                ${step === 'consent' ? check : arrow}
+              </button>
+            </div>
+            ${upNextText ? `<p class="next-cue">${upNextText}</p>` : ''}
+          </form>
+        </section>
+      </div>
+    `;
+  }
+
+  function done() {
+    const np = lastNotificationPreview;
+    return `
+      <section class="done panel narrow">
+        <div class="success-icon" aria-hidden="true">
+          <svg viewBox="0 0 80 80" width="80" height="80">
+            <circle class="success-ring" cx="40" cy="40" r="33" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <path class="success-tick" d="M24 41l11 11 23-25" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+          </svg>
+        </div>
+        <h1 id="heading" tabindex="-1">${mode === 'practice' ? t('Maayo! Nahuman na ang practice.', 'You finished the practice!') : t('Nahuman na ang demo!', 'Your demo is complete!')}</h1>
+        <p>${t('Na-review nimo ang mga tubag ug nahuman ang tanang lakang. Walay aktuwal nga application nga gipadala.', 'You reviewed your answers and completed the steps. No real application was submitted.')}</p>
+        <div class="ref-card">
+          <small>${t('Sample reference number', 'Sample reference number')}</small>
+          <strong>${reference}</strong>
+          ${b(icon('copy', 18) + t('Kopyaha', 'Copy reference'), 'copy', 'secondary')}
+          <p class="copy-feedback" role="status" aria-live="polite"></p>
+        </div>
+        ${np
+          ? `<div class="notify-preview">
+              <h2>${icon('phone', 19)} ${t('Notification readiness (demo preview)', 'Notification readiness (demo preview)')}</h2>
+              <p>${np.channels.length
+                ? t('Sa live nga sistema, andam ang privacy-safe confirmation (walay health o disability details) para sa:', 'In production, privacy-safe confirmation (omitting health/disability data) is mapped to:')
+                : t('Walay cellphone o email nga gihatag — sa live nga sistema i-queue kini para sa barangay focal person follow-up.', 'No mobile or email provided — in production this queues for barangay focal person follow-up.')}</p>
+              <div class="notify-chips">
+                ${np.channels.length
+                  ? np.channels.map((ch) => `<span class="notify-chip">${ch.kind.toUpperCase()}: ${e(ch.masked)}</span>`).join('')
+                  : `<span class="notify-chip">${t('Barangay desk follow-up', 'Barangay desk follow-up')}</span>`}
+              </div>
+              <details>
+                <summary>${t('Tan-awa ang sample confirmation message', 'Preview sample confirmation message')}</summary>
+                <div class="notify-sample">${e(np.sampleSms)}</div>
+              </details>
+            </div>`
+          : ''}
+        <div class="hero-actions">
+          ${b(t('Balik sa home', 'Return home'), 'home', 'primary')}
+          ${b(t('Sugdi pag-usab', 'Start again'), 'again', 'secondary')}
+        </div>
+      </section>
+    `;
+  }
+
+  function dialogBody() {
+    if (dialog === 'sections') {
+      return `
+        <h2 id="dialog-title">${t('Mga section sa registration', 'Registration sections')}</h2>
+        <p>${t('Pwede nimo balikan ang bisan unsang section. I-check ang kulang una mahuman.', 'You can revisit any section. Missing answers will be checked before finishing.')}</p>
+        <div class="section-list">
+          ${sections()
+            .map((s, i) =>
+              b(
+                `<span class="section-number">${complete(s) ? check : i + 1}</span><span>${title(s)}</span><small>${step === s ? t('Karon', 'Current') : complete(s) ? t('Human', 'Complete') : t('Wala pa', 'To do')}</small>`,
+                'jump:' + s,
+                'section-link',
+                step === s ? 'aria-current="step"' : ''
+              )
+            )
+            .join('')}
+        </div>
+      `;
+    }
+    if (dialog === 'settings') {
+      return `
+        <h2 id="dialog-title">${t('Display settings', 'Display settings')}</h2>
+        <p>${t('Pilia kung unsay komportable para nimo.', 'Choose what works best for you.')}</p>
+        <div class="dialog-buttons">
+          ${b(t('Mas dakong text', 'Larger text'), 'large', 'secondary', `aria-pressed="${large}"`)}
+          ${b(t('High contrast', 'High contrast'), 'contrast', 'secondary', `aria-pressed="${contrast}"`)}
+          ${b(t('Gamayi ang animation', 'Reduce motion'), 'motion', 'secondary', `aria-pressed="${quietMotion}"`)}
+        </div>
+      `;
+    }
+    if (dialog === 'pause') {
+      return `
+        <h2 id="dialog-title">${t('Pahuway sa?', 'Take a break?')}</h2>
+        <p>${t('Magpabilin ang tubag samtang abli ni nga tab. Kung i-close o i-refresh, mawala kini.', 'Your answers stay in this tab. Closing or refreshing it will clear them.')}</p>
+        <div class="dialog-buttons">
+          ${b(t('Balik sa home', 'Return home'), 'leave', 'primary')}
+          ${b(t('Padayon sa form', 'Keep going'), 'close', 'secondary')}
+        </div>
+      `;
+    }
+    if (dialog === 'clear') {
+      return `
+        <h2 id="dialog-title">${t('I-clear ang demo?', 'Clear your demo?')}</h2>
+        <p>${t('Mawala ang tanang sample answers.', 'All sample answers will be removed.')}</p>
+        <div class="dialog-buttons">
+          ${b(t('I-clear', 'Clear answers'), 'clear-confirm', 'primary')}
+          ${b(t('Cancel', 'Cancel'), 'close', 'secondary')}
+        </div>
+      `;
+    }
+    if (dialog === 'confirm') {
+      return `
+        <h2 id="dialog-title">${t('Humanon na ang demo?', 'Finish this demo?')}</h2>
+        <p>${t('Walay data nga ipadala. Makuha nimo ang sample reference number.', 'Nothing will be sent. You’ll receive a sample reference number.')}</p>
+        <div class="confirm-summary">
+          ${check}
+          <div>
+            <strong>${t('Kompleto na ang kinahanglan nga mga tubag.', 'All required answers are complete.')}</strong>
+            <p>${t('Pwede pa ka mobalik kung naa kay usbon.', 'You can still go back to make a change.')}</p>
+          </div>
+        </div>
+        <div class="dialog-buttons">
+          ${b(t('Oo, humanon', 'Yes, finish demo'), 'finish', 'primary')}
+          ${b(t('Balik sa form', 'Back to form'), 'close', 'secondary')}
+        </div>
+      `;
+    }
+    if (dialog === 'sample') {
+      return `
+        <h2 id="dialog-title">${t('Gamita ang tanang sample?', 'Fill all sample answers?')}</h2>
+        <p>${t('Ilisan niini ang imong practice answers. Dili maapektuhan ang laing demo.', 'This replaces your practice answers, not your separate registration demo.')}</p>
+        <div class="dialog-buttons">
+          ${b(t('Gamita ang samples', 'Fill sample answers'), 'sample-confirm', 'primary')}
+          ${b(t('Cancel', 'Cancel'), 'close', 'secondary')}
+        </div>
+      `;
+    }
+    return `
+      <h2 id="dialog-title">${t('Naa ra mi para motabang', 'We’re here to help')}</h2>
+      <p>${view === 'apply' ? intro(step) : t('Sulayi ang practice una kung gusto ka.', 'Try the practice registration first if you like.')}</p>
+      <p>${t('Tan-awa ang sample sa matag field. Pwede magpatabang sa pamilya o sa inyong PWD representative.', 'Look at the example beside each field. You can ask a family member or your PWD representative for help.')}</p>
+      ${faqMarkup(lang)}
+    `;
+  }
+
+  function openDialog(d) {
+    clearTimeout(timer);
+    toast = '';
+    root.querySelector('#toast')?.classList.remove('show');
+    returnFocus = document.activeElement;
+    dialog = d;
+    renderDialog();
+  }
+
+  function renderDialog() {
+    const node = root.querySelector('#dialog');
+    if (node.open) node.close();
+    node.innerHTML = `<div class="dialog-inner"><div class="dialog-top">${b(icon('close', 24), 'close', 'tool', `aria-label="${t('Isira', 'Close')}"`)}</div>${dialogBody()}</div>`;
+    node.showModal();
+    const heading = node.querySelector('#dialog-title');
+    heading.setAttribute('tabindex', '-1');
+    heading.focus();
+  }
+
+  function closeDialog() {
+    dialog = '';
+    const node = root.querySelector('#dialog');
+    if (node?.open) node.close();
+    if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
+    returnFocus = null;
+  }
+
+  function render(focus = false) {
+    document.documentElement.lang = lang;
+    root.className = `site ${view === 'apply' ? 'registration v3' : ''} ${large ? 'large' : ''} ${contrast ? 'contrast' : ''} ${quietMotion ? 'quiet-motion' : ''}`;
+    root.innerHTML = `
+      <a class="skip" href="#main">${t('Adto sa content', 'Skip to main content')}</a>
+      <header>
+        <div class="header-inner">
+          ${b(`<span class="mark">${icon('spark', 26)}</span><span><b>Dumanjug PWD</b><small>Federation / Membership</small></span>`, 'home', 'brand')}
+          <div class="header-controls">
+            <div class="language" aria-label="Language">
+              ${b('Bisaya', 'ceb', 'lang', `aria-pressed="${lang === 'ceb'}" lang="ceb"`)}
+              ${b('English', 'en', 'lang', `aria-pressed="${lang === 'en'}" lang="en"`)}
+            </div>
+            ${b(icon('settings', 19) + t('Display', 'Display'), 'settings', 'tool')}
+            ${b(icon('help', 19) + t('Tabang', 'Help'), 'help', 'tool')}
+          </div>
+        </div>
+      </header>
+      <div class="demo-strip">
+        <div><span class="demo-chip">DEMO</span><span>${t('Sample ra ni. Ayaw gamita ang tinuod nga impormasyon.', 'Use fictional information only. No data is submitted.')}</span></div>
+      </div>
+      <main id="main" tabindex="-1">
+        ${view === 'home' ? home() : view === 'walk' ? walkthrough() : view === 'done' ? done() : application()}
+      </main>
+      <footer>
+        <div><b>Dumanjug PWD</b><span>${t('Prototype ra ni, dili opisyal nga serbisyo.', 'Prototype, not an official service.')}</span></div>
+        ${b(t('Clear demo', 'Clear demo'), 'clear', 'text-button')}
+      </footer>
+      <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+      <div id="toast" role="status" aria-live="polite" class="toast ${toast ? 'show' : ''}">
+        <span class="toast-icon" aria-hidden="true">${check}</span>
+        <span class="toast-message">${e(toast)}</span>
+      </div>
+    `;
+    root.querySelector('#dialog').addEventListener('cancel', (ev) => {
+      ev.preventDefault();
+      closeDialog();
+    });
+    if (view === 'apply') updateProgress();
+    else if (view === 'done') {
+      clearTimeout(timer);
+      toast = '';
+      root.querySelector('#toast')?.classList.remove('show');
+    }
+    if (focus) {
+      window.scrollTo(0, 0);
+      root.querySelector('#heading')?.focus({ preventScroll: true });
+      const panel = root.querySelector('.form-sheet,.done,.walk-layout,.hero');
+      panel?.classList.add('entering', transitionDirection === 'back' ? 'enter-back' : 'enter-forward');
+    }
+  }
+
+  function recheck() {
+    if (!Object.keys(errors).length) return;
+    errors = errorsForVisible();
+    for (const el of root.querySelectorAll('.inline-error')) {
+      const key = el.id.slice(4);
+      el.hidden = !errors[key];
+      el.textContent = errors[key] ? errText(errors[key]) : '';
+    }
+    for (const f of root.querySelectorAll('[data-field]')) {
+      const key = f.dataset.field;
+      f.classList.toggle('invalid', !!errors[key] || !!errors[key + '-other']);
+      for (const ctrl of f.querySelectorAll('input,select,textarea')) {
+        if (errors[ctrl.name]) ctrl.setAttribute('aria-invalid', 'true');
+        else ctrl.removeAttribute('aria-invalid');
+      }
+    }
+    const summary = root.querySelector('#error-summary');
+    if (summary) summary.hidden = !Object.keys(errors).length;
+  }
+
+  function updateProgress() {
+    const a = answered();
+    const n = requiredQuestions().length;
+    const el = root.querySelector('.count b');
+    if (el) el.textContent = `${a}/${n}`;
+    const p = root.querySelector('.progress-track');
+    if (p) {
+      p.setAttribute('aria-valuenow', a);
+      p.setAttribute('aria-valuemax', n);
+      const fill = p.firstElementChild;
+      const next = a / Math.max(n, 1);
+      const previous = progressValue;
+      fill.style.transform = `scaleX(${next})`;
+      if (
+        previous !== next &&
+        !quietMotion &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        fill.animate
+      ) {
+        fill.getAnimations().forEach((x) => x.cancel());
+        fill.animate(
+          [{ transform: `scaleX(${previous})` }, { transform: `scaleX(${next})` }],
+          { duration: 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        );
+      }
+      progressValue = next;
+    }
+  }
+
+  function filterBarangay(term) {
+    barangayQuery = cleanInputValue(term, 'text').slice(0, 60);
+    const q = questions.find((x) => x.id === 20);
+    const select = root.querySelector('select[name="20"]');
+    const status = root.querySelector('#filter-status-20');
+    if (!q || !select) return;
+    const clean = barangayQuery.trim().toLowerCase();
+    const current = data[20] ?? '';
+    const filtered = q.options.filter(
+      (o) => !clean || o.value.toLowerCase().includes(clean) || o[lang].toLowerCase().includes(clean) || o.value === current
+    );
+    select.innerHTML = `<option value="">${t('Pagpili…', 'Choose an option…')}</option>${filtered
+      .map((o) => `<option value="${e(o.value)}" ${o.value === current ? 'selected' : ''}>${e(o[lang])}</option>`)
+      .join('')}`;
+    if (status) {
+      status.textContent = clean
+        ? `${filtered.length} ${t('ka barangay ang nakita', 'matching barangays')}`
+        : `${q.options.length} ${t('ka barangay sa Dumanjug', 'barangays in Dumanjug')}`;
+    }
+  }
+
+  function input(ev) {
+    if (view !== 'apply') return;
+    const el = ev.target;
+    if (el.dataset.filter === '20') {
+      filterBarangay(el.value);
+      return;
+    }
+    if (!el.name && !el.dataset.none) return;
+
+    const previousFields = new Set([...root.querySelectorAll('[data-field]')].map((x) => x.dataset.field));
+    const hadOther = !!root.querySelector('[name="' + el.name + '-other"]');
+    let k = el.name;
+    const q = questions.find((x) => String(x.id) === k);
+    let rerender = false;
+
+    if (el.dataset.none) {
+      k = el.dataset.none;
+      data[k] = el.checked ? 'none' : '';
+      rerender = true;
+    } else if (el.type === 'radio') {
+      data[k] = el.value;
+      rerender = [1, 15, 28, 37, 38, 48].includes(Number(k));
+    } else if (el.type === 'checkbox') {
+      const vals = new Set(Array.isArray(data[k]) ? data[k] : []);
+      if (el.checked) {
+        if (q?.exclusiveNone) {
+          if (el.value === 'None') vals.clear();
+          else vals.delete('None');
+        }
+        vals.add(el.value);
+      } else {
+        vals.delete(el.value);
+      }
+      data[k] = [...vals];
+      rerender = (q?.other && el.value === 'Other') || q?.exclusiveNone || Number(k) === 52;
+    } else {
+      const fieldType = k.endsWith('-other') ? 'other' : q?.type || 'text';
+      data[k] = cleanInputValue(el.value, fieldType);
+      if (Number(k) === 30) rerender = true;
+    }
+
+    pruneInactive(data);
+    if (k !== '54') delete data[54];
+    save();
+
+    if (rerender) {
+      if (Object.keys(errors).length) errors = errorsForVisible();
+      const id = el.id;
+      const y = window.scrollY;
+      render();
+      for (const node of root.querySelectorAll('[data-field]')) {
+        if (!previousFields.has(node.dataset.field)) node.classList.add('revealed');
+      }
+      if (!hadOther) root.querySelector(`[name="${k}-other"]`)?.closest('.other-box')?.classList.add('revealed');
+      window.scrollTo(0, y);
+      (id ? document.getElementById(id) : root.querySelector(`[data-none="${k}"]`))?.focus({ preventScroll: true });
+    } else {
+      for (const item of root.querySelectorAll('.pick')) {
+        item.classList.toggle('is-selected', item.querySelector('input').checked);
+      }
+      const badge = root.querySelector(`[data-count-for="${k}"]`);
+      if (badge && Array.isArray(data[k])) {
+        badge.textContent = `${data[k].length} ${t('napili', 'selected')}`;
+      }
+      recheck();
+      updateProgress();
+    }
+  }
+
+  function showErrors(s, errs) {
+    step = s;
+    const key = Object.keys(errs)[0];
+    const baseId = Number(key.endsWith('-other') ? key.slice(0, -6) : key);
+    const groups = subGroupsFor(s);
+    const foundIdx = groups.findIndex((grp) => grp.some((q) => q.id === baseId));
+    if (foundIdx >= 0) subStep = foundIdx;
+    errors = errs;
+    save();
+    render();
+    let el = root.querySelector(`[name="${key}"]`);
+    if (el?.disabled) el = root.querySelector(`[data-none="${key}"]`);
+    (el || root.querySelector('#error-summary'))?.focus();
+    (el || root.querySelector('#error-summary'))?.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }
+
+  function firstInvalid() {
+    return sections()
+      .filter((s) => !['review', 'consent'].includes(s))
+      .find((s) => Object.keys(errorsFor(s, data)).length);
+  }
+
+  function submit(ev) {
+    ev.preventDefault();
+    const groups = subGroupsFor(step);
+    const isLastSub = subStep >= groups.length - 1;
+
+    // Validate visible micro-step first
+    const visibleErrs = errorsForVisible();
+    if (Object.keys(visibleErrs).length) {
+      showErrors(step, visibleErrs);
+      return;
+    }
+
+    // Advance within section micro-steps before jumping to next section
+    if (guided && !isLastSub && !['review', 'consent'].includes(step)) {
+      move(step, subStep + 1, 'forward');
+      return;
+    }
+
+    // Full section check before leaving section
+    const fullErrs = errorsFor(step, data);
+    if (Object.keys(fullErrs).length) {
+      showErrors(step, fullErrs);
+      return;
+    }
+
+    if (step === 'review' || step === 'consent' || editing) {
+      const bad = firstInvalid();
+      if (bad) {
+        editing = false;
+        showErrors(bad, errorsFor(bad, data));
+        return;
+      }
+    }
+    if (step === 'consent') {
+      openDialog('confirm');
+      return;
+    }
+    if (editing) {
+      editing = false;
+      move('review', 0, 'forward');
+      announce(t('Na-update ang tubag.', 'Answers updated.'));
+      return;
+    }
+    const ss = sections();
+    const finished = title(step);
+    move(ss[ss.indexOf(step) + 1], 0, 'forward');
+    announce(`${finished} — ${t('nahuman.', 'complete.')}`);
+  }
+
+  function click(ev) {
+    const el = ev.target.closest('[data-action]');
+    if (!el || !root.contains(el)) return;
+    const a = el.dataset.action;
+
+    if (a === 'ceb' || a === 'en') {
+      lang = a;
+      render();
+      root.querySelector(`[data-action="${a}"]`)?.focus();
+    } else if (a === 'pacing:guided' || a === 'pacing:all') {
+      guided = a === 'pacing:guided';
+      subStep = 0;
+      errors = {};
+      save();
+      render();
+      root.querySelector(`[data-action="${a}"]`)?.focus({ preventScroll: true });
+    } else if (a.startsWith('sub:')) {
+      const targetSub = Number(a.slice(4));
+      move(step, targetSub);
+    } else if (['settings', 'help', 'sections', 'clear'].includes(a)) {
+      openDialog(a);
+    } else if (a === 'close') {
+      closeDialog();
+    } else if (['large', 'contrast', 'motion'].includes(a)) {
+      if (a === 'large') large = !large;
+      else if (a === 'contrast') contrast = !contrast;
+      else quietMotion = !quietMotion;
+      root.classList.toggle('large', large);
+      root.classList.toggle('contrast', contrast);
+      root.classList.toggle('quiet-motion', quietMotion);
+      if (quietMotion) root.getAnimations?.({ subtree: true }).forEach((x) => x.cancel());
+      el.setAttribute('aria-pressed', a === 'large' ? large : a === 'contrast' ? contrast : quietMotion);
+    } else if (a === 'start') {
+      start('demo');
+    } else if (a === 'practice') {
+      start('practice');
+    } else if (a === 'walk') {
+      view = 'walk';
+      walk = 0;
+      render(true);
+    } else if (a.startsWith('walk:')) {
+      walk = Number(a.slice(5));
+      render(true);
+    } else if (a === 'home' || a === 'pause') {
+      if (view === 'apply' && Object.keys(data).length) openDialog('pause');
+      else {
+        save();
+        view = 'home';
+        render(true);
+      }
+    } else if (a === 'leave') {
+      save();
+      closeDialog();
+      view = 'home';
+      render(true);
+    } else if (a === 'back') {
+      if (guided && subStep > 0 && !['review', 'consent'].includes(step)) {
+        move(step, subStep - 1, 'back');
+      } else if (editing) {
+        editing = false;
+        move('review', 0, 'back');
+      } else {
+        const ss = sections();
+        const i = ss.indexOf(step);
+        if (i === 0) {
+          if (Object.keys(data).length) openDialog('pause');
+          else {
+            view = 'home';
+            render(true);
+          }
+        } else {
+          const prevStep = ss[i - 1];
+          const prevGroups = subGroupsFor(prevStep);
+          move(prevStep, Math.max(prevGroups.length - 1, 0), 'back');
+        }
+      }
+    } else if (a.startsWith('jump:') || a.startsWith('edit:')) {
+      editing = a.startsWith('edit:');
+      if (dialog) closeDialog();
+      move(a.split(':')[1], 0);
+    } else if (a === 'toggle-review-all') {
+      reviewExpanded = !reviewExpanded;
+      render();
+      root.querySelector('[data-action="toggle-review-all"]')?.focus({ preventScroll: true });
+    } else if (a === 'reuse-rep-phone' && step === 'contact' && data[4] && data[4] !== 'none') {
+      data[16] = data[4];
+      if (!data[17] && data[5] && data[5] !== 'none') data[17] = data[5];
+      delete data[54];
+      save();
+      if (Object.keys(errors).length) errors = errorsForVisible();
+      render();
+      root.querySelector('[name="16"]')?.focus({ preventScroll: true });
+      announce(t('Nakopya na ang numero sa representative.', 'Representative mobile number copied.'));
+    } else if (a === 'reuse-rep-address' && step === 'address' && data[7]) {
+      data[19] = data[7];
+      delete data[54];
+      save();
+      if (Object.keys(errors).length) errors = errorsForVisible();
+      render();
+      root.querySelector('[name="19"]')?.focus({ preventScroll: true });
+      announce(t('Nakopya na ang address sa representative.', 'Representative address copied.'));
+    } else if (a === 'reuse-member-address' && step === 'emergency' && data[19]) {
+      data[47] = data[20] ? `${data[19]}, Brgy. ${data[20]}, Dumanjug, Cebu` : data[19];
+      delete data[54];
+      save();
+      if (Object.keys(errors).length) errors = errorsForVisible();
+      render();
+      root.querySelector('[name="47"]')?.focus({ preventScroll: true });
+      announce(t('Nakopya na ang address sa PWD member.', 'Member address copied.'));
+    } else if (a === 'reuse-rep-emergency' && step === 'emergency' && isRep() && data[2]) {
+      data[43] = data[2];
+      if (data[3] && REP_TO_EMERG_REL[data[3]]) data[44] = REP_TO_EMERG_REL[data[3]];
+      if (data[4] && data[4] !== 'none') data[45] = data[4];
+      if (data[5] && data[5] !== 'none') data[46] = data[5];
+      if (data[7]) data[47] = data[7];
+      delete data[54];
+      save();
+      if (Object.keys(errors).length) errors = errorsForVisible();
+      render();
+      root.querySelector('[name="43"]')?.focus({ preventScroll: true });
+      announce(t('Nakopya na ang detalye sa representative. Pwede ra usbon.', 'Representative details copied. You can edit any field.'));
+    } else if (a === 'reuse-interests' && step === 'community' && Array.isArray(data[39]) && data[39].length && !data[52]?.length) {
+      data[52] = [...data[39]];
+      if (data[52].includes('Other') && data['39-other']) data['52-other'] = data['39-other'];
+      delete data[54];
+      save();
+      if (Object.keys(errors).length) errors = errorsForVisible();
+      render();
+      root.querySelector('[name="52"]')?.focus({ preventScroll: true });
+      announce(t('Nakopya na ang imong mga gipili. Pwede ra usbon.', 'Interests copied. You can edit them.'));
+    } else if (a === 'sample' && mode === 'practice') {
+      const sample = sampleData(data[1] || 'member');
+      for (const q of fields(step)) {
+        if (q.id === 54) continue;
+        data[q.id] = sample[q.id];
+        delete data[q.id + '-other'];
+      }
+      pruneInactive(data);
+      delete data[54];
+      errors = {};
+      save();
+      render();
+      root.querySelector('#heading')?.focus({ preventScroll: true });
+      announce(t('Nabutang na ang sample.', 'Sample answers filled.'));
+    } else if (a === 'sample-all' && mode === 'practice') {
+      openDialog('sample');
+    } else if (a === 'sample-confirm' && mode === 'practice') {
+      data = sampleData(data[1] || 'member');
+      delete data[54];
+      errors = {};
+      save();
+      closeDialog();
+      render();
+      root.querySelector('#heading')?.focus({ preventScroll: true });
+      announce(t('Nabutang na ang tanang sample.', 'All sample answers filled.'));
+    } else if (a === 'finish') {
+      const bad = firstInvalid();
+      if (bad || Object.keys(errorsFor('consent', data)).length) {
+        closeDialog();
+        showErrors(bad || 'consent', errorsFor(bad || 'consent', data));
+        return;
+      }
+      reference = 'DEMO-' + Math.random().toString(36).slice(2, 10).toUpperCase();
+      lastNotificationPreview = summarizeNotificationPreview(data, lang, reference);
+      closeDialog();
+      drafts[mode] = { data: {}, step: 'role', subStep: 0 };
+      data = {};
+      view = 'done';
+      completed = true;
+      render(true);
+    } else if (a === 'clear-confirm') {
+      drafts = { demo: { data: {}, step: 'role', subStep: 0 }, practice: { data: {}, step: 'role', subStep: 0 } };
+      data = {};
+      lastNotificationPreview = null;
+      closeDialog();
+      view = 'home';
+      render(true);
+      announce(t('Na-clear na.', 'Demo answers cleared.'));
+    } else if (a === 'again') {
+      start(mode);
+    } else if (a === 'copy') {
+      const fallback = () => {
+        const node = root.querySelector('.ref-card strong');
+        if (!node) return;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        root.querySelector('.copy-feedback').textContent = t(
+          'Napili na ang reference. Kopyaha kini gamit ang imong device.',
+          'Reference selected. Use your device’s Copy action.'
+        );
+      };
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard
+          .writeText(reference)
+          .then(() => {
+            const note = root.querySelector('.copy-feedback');
+            if (!note) return;
+            note.textContent = t('Nakopya na ang reference.', 'Reference copied.');
+            el.innerHTML = check + t('Nakopya na', 'Copied');
+          })
+          .catch(fallback);
+      } else {
+        fallback();
+      }
+    }
+  }
+
+  const leave = (ev) => {
+    if (Object.keys(drafts.demo.data).length || Object.keys(drafts.practice.data).length) {
+      ev.preventDefault();
+      ev.returnValue = '';
+    }
+  };
+
+  root.addEventListener('click', click);
+  root.addEventListener('input', input);
+  root.addEventListener('submit', submit);
+  window.addEventListener('beforeunload', leave);
+  render();
+
+  return () => {
+    clearTimeout(timer);
+    root.removeEventListener('click', click);
+    root.removeEventListener('input', input);
+    root.removeEventListener('submit', submit);
+    window.removeEventListener('beforeunload', leave);
+    root.innerHTML = '';
+  };
+}
+
+mount(document.getElementById('app'));</script></body></html>

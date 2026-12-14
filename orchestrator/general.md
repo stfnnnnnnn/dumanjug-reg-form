@@ -1,0 +1,13 @@
+# Governance and documentation ownership
+
+**Canonical paths:** the thirteen living owners and `orchestrator/starter.md` live together under `orchestrator/`. Generic master-prompt references to root owner filenames map to this folder; preserve the reusable prompts unchanged. Never create a second root copy of an owner. All commands and inline repository paths are relative to the project root unless specified; Markdown links are relative to their containing document. Supporting records under `docs/` and master prompts under `handoff/` remain separate.
+
+Current baseline V8. `README.md` is for humans running the project; `orchestrator/starter.md` is the project-specific session/task entry point; `AGENTS.md` and `CLAUDE.md` route supported agents. The universal master and existing-repository override are preserved in `handoff/`. The [documentation index](../docs/README.md) maps all thirteen owners. Follow the preservation-first, skills-first and freshness procedures in `orchestrator/starter.md`.
+
+Source PDF and approved decisions define intent; source and tests define observed behavior. Proposals, historical claims and unverified work must be labeled. Preserve useful original content; reconcile conflicts using evidence and request approval for consequential changes. No destructive replacements, unapproved dependencies/services, real applicant data, or fabricated results.
+
+For each task: read instructions and present state, inspect actual baseline and relevant owners, route skills, plan proportionately, implement authorized work, verify, and update only affected owners. `docs/CHANGELOG.md` records meaningful changes by version; `docs/WORKLOG.md` records dated execution, evidence, blockers and next action. Do not duplicate detailed evidence; link to verification files. `orchestrator/present.md` is a rolling checkpoint, not the entire development history. Preserve previous rationale in historical sections or snapshots. Follow exact `orchestrator/Brand.md` capitalization.
+
+Lead agent owns integration and shared document/graph writes; delegates receive bounded ownership and acceptance criteria. Check current files immediately before editing and reconcile concurrent changes. At task start/compaction/handoff, compare source fingerprints or Git/worktree state with prior checkpoint and reassess skill/graph provenance. No automatic graph refresh or monitoring is assumed; verify actual availability and exclusions. Do not index sensitive data. Use direct source inspection when graph tooling is unavailable.
+
+Historical reconciliation snapshots in `docs/history/pre-documentation-reconciliation/` are read-only evidence, not current policy. See `docs/WORKLOG.md` for the documentation-only reconciliation.

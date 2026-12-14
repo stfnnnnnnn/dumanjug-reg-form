@@ -1,0 +1,9 @@
+# V4 conditional disclosure and friction review
+
+Source: 22-page supplied PDF, Q1–54. Q29/Q49 previously rendered despite No; corrected. Q38 already conditional and optional; preserved. Q31/Q32 hidden for Unemployed or Retired and until Q30 answered; optional for remaining statuses. Alternate numbers Q5/Q17/Q46, skills Q34, comments Q53 optional; email Q6/Q18 remain optional. All non-source requiredness adaptations need stakeholder sign-off. Q29/Q49 retain explicit none for people who answer Yes but cannot provide the name.
+
+Changing a parent removes now-inapplicable values; unselecting Other removes its detail. Review, validation and progress use active questions. Reopening a branch starts empty. Existing independent questions remain; no source question removed. No live submission, storage, or production processing.
+
+Tests: four new unit tests failed on V3; `npm test` after edits 10 passed, 0 failed. `npm run demo` regenerated standalone HTML. `python tests/browser.py` five scenarios passed: member 1440px, caregiver 390px, relative 320px, practice isolation and accessibility 320px, conditional disclosure / stale answer cleanup / review / completion 320px. No HTTP requests or page errors in tested flows. Results in browser-results-v4.json. Standalone browser verification only, not Next.js build or WCAG certification. Existing screenshots named v3 reflect test-generated screens; no separate visual redesign performed.
+
+Additional review candidates: offer a reuse-answer action for Q39/Q52 (same options, distinct purposes); avoid forced Other/none entry with a clearly mapped None applies action subject to approval; contact/address reuse for representative and emergency contact subject to confirmation; validate necessity of sensitive questions and allow secure resumption only after privacy approval. Do not hide independent questions based on unrelated No answers.

@@ -1,0 +1,35 @@
+[
+  {
+    "journey": "member",
+    "contact": "own",
+    "width": 1440,
+    "result": "pass",
+    "network_requests": 0
+  },
+  {
+    "journey": "caregiver",
+    "contact": "shared",
+    "width": 390,
+    "result": "pass",
+    "network_requests": 0
+  },
+  {
+    "journey": "relative",
+    "contact": "none",
+    "width": 320,
+    "result": "pass",
+    "network_requests": 0
+  },
+  {
+    "journey": "practice isolation + resume",
+    "width": 390,
+    "result": "pass",
+    "network_requests": 0
+  },
+  {
+    "journey": "Cebuano keyboard, completed steps and help",
+    "width": 320,
+    "result": "pass",
+    "network_requests": 0
+  }
+]

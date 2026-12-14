@@ -1,0 +1,17 @@
+[
+  {
+    "width": 390,
+    "motion": "no-preference",
+    "result": "pass"
+  },
+  {
+    "width": 320,
+    "motion": "reduce",
+    "result": "pass"
+  },
+  {
+    "width": 1440,
+    "motion": "no-preference",
+    "result": "pass"
+  }
+]
