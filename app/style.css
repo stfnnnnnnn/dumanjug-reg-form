@@ -575,6 +575,10 @@ details > p { padding: 2px 8px 18px; color: var(--muted); font-size: 0.95em; }
 .field input.select-filter-input { min-height: 48px; padding: 9px 13px 9px 40px; background: var(--paper); border-style: dashed; }
 .select-filter-status { font-size: 0.8em; color: var(--muted); font-variant-numeric: tabular-nums; }
 
+.field input.select-filter-input:not([type="checkbox"]):not([type="radio"]) {
+  padding-left: 40px;
+}
+
 /* Radio & Checkbox Choice Cards */
 .options { display: flex; flex-wrap: wrap; gap: 10px; }
 .pick {
@@ -811,14 +815,14 @@ dialog[open] { animation: dialog-in 210ms var(--ease-drawer) both; }
   .options, .multi-options, .role-options, .site.large .multi-options { display: grid; grid-template-columns: 1fr; gap: 9px; }
   .form-actions {
     position: sticky; bottom: 0; background: var(--surface-elevated); z-index: 5;
-    margin: 26px -15px -20px; padding: 14px 15px max(14px, env(safe-area-inset-bottom));
+    margin: 26px -15px 0; padding: 14px 15px max(14px, env(safe-area-inset-bottom));
     border-radius: 0 0 var(--r-md) var(--r-md); box-shadow: 0 -6px 18px rgba(18, 55, 45, 0.09); align-items: stretch;
   }
   .form-actions .action-hint { display: none; }
   .form-actions .next { min-width: 0; flex: 1; padding: 12px 14px; }
   .site.large .form-actions { position: static; margin: 26px 0 0; padding: 16px 0 0; box-shadow: none; }
   .site.large .sheet-heading { flex-direction: column; }
-  .next-cue { text-align: left; }
+  .next-cue { text-align: left; margin: 18px 0 8px; padding-bottom: 6px; }
   .practice-bar { flex-direction: column; align-items: stretch; }
   .dialog-inner { padding: 18px; }
   .dialog-buttons > * { flex: 1 1 100%; }

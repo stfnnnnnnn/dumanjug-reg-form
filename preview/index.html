@@ -575,6 +575,10 @@ details > p { padding: 2px 8px 18px; color: var(--muted); font-size: 0.95em; }
 .field input.select-filter-input { min-height: 48px; padding: 9px 13px 9px 40px; background: var(--paper); border-style: dashed; }
 .select-filter-status { font-size: 0.8em; color: var(--muted); font-variant-numeric: tabular-nums; }
 
+.field input.select-filter-input:not([type="checkbox"]):not([type="radio"]) {
+  padding-left: 40px;
+}
+
 /* Radio & Checkbox Choice Cards */
 .options { display: flex; flex-wrap: wrap; gap: 10px; }
 .pick {
@@ -811,14 +815,14 @@ dialog[open] { animation: dialog-in 210ms var(--ease-drawer) both; }
   .options, .multi-options, .role-options, .site.large .multi-options { display: grid; grid-template-columns: 1fr; gap: 9px; }
   .form-actions {
     position: sticky; bottom: 0; background: var(--surface-elevated); z-index: 5;
-    margin: 26px -15px -20px; padding: 14px 15px max(14px, env(safe-area-inset-bottom));
+    margin: 26px -15px 0; padding: 14px 15px max(14px, env(safe-area-inset-bottom));
     border-radius: 0 0 var(--r-md) var(--r-md); box-shadow: 0 -6px 18px rgba(18, 55, 45, 0.09); align-items: stretch;
   }
   .form-actions .action-hint { display: none; }
   .form-actions .next { min-width: 0; flex: 1; padding: 12px 14px; }
   .site.large .form-actions { position: static; margin: 26px 0 0; padding: 16px 0 0; box-shadow: none; }
   .site.large .sheet-heading { flex-direction: column; }
-  .next-cue { text-align: left; }
+  .next-cue { text-align: left; margin: 18px 0 8px; padding-bottom: 6px; }
   .practice-bar { flex-direction: column; align-items: stretch; }
   .dialog-inner { padding: 18px; }
   .dialog-buttons > * { flex: 1 1 100%; }
@@ -1126,6 +1130,8 @@ export function mount(root) {
   let step = 'role';
   let subStep = 0;
   let guided = true;
+  // Keep each section's last guided part independent from the whole-section view.
+  const guidedSubSteps = { demo: {}, practice: {} };
   let mode = 'demo';
   let data = {};
   let drafts = {
@@ -1230,6 +1236,18 @@ export function mount(root) {
     if (view === 'apply') drafts[mode] = { data, step, subStep };
   }
 
+  function rememberGuidedSubStep(s = step, index = subStep) {
+    if (guided && !['review', 'consent'].includes(s)) {
+      guidedSubSteps[mode][s] = Math.max(0, index);
+    }
+  }
+
+  function restoredGuidedSubStep(s) {
+    const groups = subGroupsFor(s);
+    const maxSub = Math.max(groups.length - 1, 0);
+    return Math.max(0, Math.min(guidedSubSteps[mode][s] ?? 0, maxSub));
+  }
+
   function start(m) {
     save();
     clearTimeout(timer);
@@ -1248,6 +1266,7 @@ export function mount(root) {
 
   function move(s, nextSub = 0, explicitDir = null) {
     const ss = sections();
+    rememberGuidedSubStep();
     if (explicitDir) {
       transitionDirection = explicitDir;
     } else if (s === step) {
@@ -1258,6 +1277,7 @@ export function mount(root) {
     step = s;
     const maxSub = Math.max(subGroupsFor(s).length - 1, 0);
     subStep = Math.max(0, Math.min(nextSub, maxSub));
+    rememberGuidedSubStep(s, subStep);
     errors = {};
     barangayQuery = '';
     save();
@@ -2044,6 +2064,7 @@ export function mount(root) {
     const groups = subGroupsFor(s);
     const foundIdx = groups.findIndex((grp) => grp.some((q) => q.id === baseId));
     if (foundIdx >= 0) subStep = foundIdx;
+    rememberGuidedSubStep(s, subStep);
     errors = errs;
     save();
     render();
@@ -2118,8 +2139,9 @@ export function mount(root) {
       render();
       root.querySelector(`[data-action="${a}"]`)?.focus();
     } else if (a === 'pacing:guided' || a === 'pacing:all') {
+      rememberGuidedSubStep();
       guided = a === 'pacing:guided';
-      subStep = 0;
+      subStep = guided ? restoredGuidedSubStep(step) : 0;
       errors = {};
       save();
       render();
