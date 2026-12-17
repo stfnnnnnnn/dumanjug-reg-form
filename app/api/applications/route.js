@@ -1,4 +1,5 @@
-import { NextResponse } from 'next/server';
+// UPDATED: Use the explicit entry point for Node.js ESM compatibility.
+import { NextResponse } from 'next/server.js';
 import { createHash } from 'node:crypto';
 import {
   sanitizeAndValidateSubmission,
@@ -15,6 +16,9 @@ import { buildNotificationOutboxEntries, dispatchNotification } from '../../../l
 
 const checkRateLimit = createRateLimiter({ windowMs: 60_000, maxRequests: 10 });
 
+// ADDED: Set a 64 KB maximum for incoming application request bodies.
+const MAX_REQUEST_BODY_BYTES = 65_536;
+
 export async function POST(request) {
   if (!isAllowedOrigin(request)) {
     return NextResponse.json({ ok: false, code: 'FORBIDDEN_ORIGIN' }, { status: 403 });
@@ -29,16 +33,66 @@ export async function POST(request) {
     );
   }
 
+  // ADDED: Reject requests that declare a body size larger than the 64 KB limit.
   const contentLength = Number(request.headers.get('content-length') || 0);
-  if (contentLength > 65_536) {
-    return NextResponse.json({ ok: false, code: 'PAYLOAD_TOO_LARGE' }, { status: 413 });
+
+  if (contentLength > MAX_REQUEST_BODY_BYTES) {
+    return NextResponse.json(
+      { ok: false, code: 'PAYLOAD_TOO_LARGE' },
+      { status: 413 }
+    );
   }
 
+  // UPDATED: Read the request body as a stream to enforce the actual 64 KB limit.
   let body;
+
   try {
-    body = await request.json();
+    const reader = request.body?.getReader();
+
+    if (!reader) {
+      return NextResponse.json(
+        { ok: false, code: 'INVALID_JSON' },
+        { status: 400 }
+      );
+    }
+
+    const chunks = [];
+    let totalBytes = 0;
+
+    while (true) {
+      const { done, value } = await reader.read();
+
+      if (done) break;
+
+      totalBytes += value.byteLength;
+
+      if (totalBytes > MAX_REQUEST_BODY_BYTES) {
+        await reader.cancel().catch(() => {});
+
+        return NextResponse.json(
+          { ok: false, code: 'PAYLOAD_TOO_LARGE' },
+          { status: 413 }
+        );
+      }
+
+      chunks.push(value);
+    }
+
+    // ADDED: Reconstruct and parse the body after confirming it is within the size limit.
+    const bodyBytes = new Uint8Array(totalBytes);
+    let offset = 0;
+
+    for (const chunk of chunks) {
+      bodyBytes.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+
+    body = JSON.parse(new TextDecoder().decode(bodyBytes));
   } catch {
-    return NextResponse.json({ ok: false, code: 'INVALID_JSON' }, { status: 400 });
+    return NextResponse.json(
+      { ok: false, code: 'INVALID_JSON' },
+      { status: 400 }
+    );
   }
 
   const answers = body?.answers ?? body;

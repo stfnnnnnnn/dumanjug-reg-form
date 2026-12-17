@@ -6,6 +6,19 @@ test('all 54 questions exist exactly once',()=>assert.deepEqual(f.questions?.map
 test('representative route only includes representative questions when needed',()=>{assert.equal(f.activeQuestions({1:'member'}).some(q=>q.id===2),false);assert.equal(f.activeQuestions({1:'caregiver'}).some(q=>q.id===2),true)});
 test('all applicant types can complete using fictional sample data',()=>{for(const role of ['member','caregiver','relative']){const d=f.sampleData(role);for(const s of f.stepsFor(d))assert.deepEqual(f.errorsFor(s,d),{},`${role} ${s}`)}});
 test('missing answer and declined declaration block submission',()=>{let d=f.sampleData('member');d[8]='';assert.ok(f.errorsFor('profile',d)[8]);d[54]='disagree';assert.ok(f.errorsFor('consent',d)[54])});
+test('date validation rejects impossible, future, and out-of-range dates', () => {
+  const d = f.sampleData('member');
+
+  for (const date of ['2026-02-30', '2026-04-31', '2099-01-01', '1899-12-31', '2026/02/28']) {
+    d[13] = date;
+    assert.ok(f.errorsFor('profile', d)[13], `Expected ${date} to be rejected`);
+  }
+
+  for (const date of ['2026-02-28', '2024-02-29', '1900-01-01']) {
+    d[13] = date;
+    assert.equal(f.errorsFor('profile', d)[13], undefined, `Expected ${date} to be accepted`);
+  }
+});
 test('conditional therapy and other choices are correctly validated',()=>{let d=f.sampleData('member');d[37]='Yes';d[38]='Other';assert.ok(f.errorsFor('health',d)['38-other']);d['38-other']='Sample';assert.deepEqual(f.errorsFor('health',d),{});d[37]='No';assert.equal(f.activeQuestions(d).some(q=>q.id===38),false)});
 test('phone accepts local and international format; no phone demo exception is explicit',()=>{assert.equal(f.normalizePhone('+63 912 345 6789'),'09123456789');let d=f.sampleData('member');d[16]='';assert.ok(f.errorsFor('contact',d)[16]);d[16]='none';assert.deepEqual(f.errorsFor('contact',d),{})});
 
