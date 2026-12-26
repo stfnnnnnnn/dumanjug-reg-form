@@ -21,7 +21,7 @@ function createRequest(bodySize, contentLength) {
   };
 
  if (contentLength !== null) {
-    headers['content-length'] = String(contentLength);``
+    headers['content-length'] = String(contentLength);
   }
 
   return new Request('http://localhost/api/applications', {
