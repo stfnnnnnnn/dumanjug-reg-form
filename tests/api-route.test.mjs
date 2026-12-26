@@ -1,4 +1,4 @@
-// ADDED: API route tests for request body size enforcement.
+// V8 ADDED: API route tests for request body size enforcement.
 // Verifies that oversized requests are rejected even when Content-Length
 // is missing or reports a smaller size than the actual request body.
 
@@ -8,12 +8,12 @@ import { POST } from '../app/api/applications/route.js';
 
 const MAX_REQUEST_BODY_BYTES = 65_536;
 
-// ADDED: Create a request stream with a controlled Content-Length header.
+// V8 ADDED: Create a request stream with a controlled Content-Length header.
 function createRequest(bodySize, contentLength) {
   const body = new Uint8Array(bodySize).fill(65);
 
 
-  // UPDATED: Provide matching Origin and Host headers to pass origin validation.
+  // V8 UPDATED: Provide matching Origin and Host headers to pass origin validation.
   const headers = {
     'content-type': 'application/json',
     origin: 'http://localhost',
@@ -37,6 +37,8 @@ function createRequest(bodySize, contentLength) {
   });
 }
 
+// V8 ADDED: Verify that oversized request bodies are rejected even when
+// the Content-Length header is missing.
 test('POST rejects oversized body when Content-Length is missing', async () => {
   const request = createRequest(MAX_REQUEST_BODY_BYTES + 1, null);
 
